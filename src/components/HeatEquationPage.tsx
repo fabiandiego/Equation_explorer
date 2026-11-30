@@ -2,31 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowDown, BookOpen, MoveUpRight } from "lucide-react";
+import { ArrowLeft, ArrowDown, BookOpen } from "lucide-react";
 import HeatLab, { type LearningLevel } from "./HeatLab";
-import MathFormula from "./MathFormula";
-
-const levelContent: Record<LearningLevel, { heading: string; explanation: string; insight: string }> = {
-  intuitive: {
-    heading: "A hot spot doesn't stay hot forever.",
-    explanation: "Imagine a thin metal plate. One region is warm, the rest is cool. Over time the sharp difference softens: energy flows from warmer areas toward cooler neighbors. The temperature field becomes more even, even though the plate keeps its total thermal energy in this insulated model.",
-    insight: "Watch the tall temperature peak flatten. The curve's shape tells us where temperatures will change next.",
-  },
-  applied: {
-    heading: "Temperature evolves with spatial curvature.",
-    explanation: "For homogeneous isotropic conduction with constant material properties and no internal source, energy conservation combined with Fourier's law yields ∂T/∂t = α∇²T. The Laplacian measures the sum of second spatial derivatives and controls the local temperature rate of change.",
-    insight: "Change α to compare diffusion time scales. The zero-flux boundaries conserve the discrete field average in this numerical model.",
-  },
-  advanced: {
-    heading: "From a conservation law to a discrete evolution.",
-    explanation: "With constant ρ, cₚ and k, the local balance ρcₚ∂T/∂t = ∇·(k∇T) reduces to the heat equation. This prototype uses a cell-centered conservative stencil, explicit Euler integration and zero normal flux at the boundaries. Its stable time step is limited by Δt ≤ [2α(Δx⁻² + Δy⁻²)]⁻¹.",
-    insight: "Inspect the numerical step size and mean temperature. The full product will add convergence studies and benchmark comparisons.",
-  },
-};
+import HeatLesson from "./HeatLesson";
 
 export default function HeatEquationPage() {
   const [level, setLevel] = useState<LearningLevel>("intuitive");
-  const content = levelContent[level];
   return <main className="heat-page">
     <section className="heat-hero page-container"><div className="breadcrumb"><Link href="/"><ArrowLeft size={15}/> All equations</Link><span>/</span><span>Thermodynamics</span></div>
       <div className="heat-hero-grid"><div><p className="heat-category">Thermodynamics · Diffusion</p><h1>Watch <em>heat</em> find its way.</h1><p className="heat-lead">A living experiment in how differences disappear. Begin with a warm spot, press play, and follow the mathematics as temperature spreads.</p><a className="primary-button" href="#laboratory">Explore the plate <ArrowDown size={17}/></a></div>
@@ -43,8 +24,7 @@ export default function HeatEquationPage() {
 
     <div className="page-container content-area"><div className="level-bar"><span><BookOpen size={17}/> Choose your depth <small>· The same experiment, three ways to explore</small></span><div className="level-options" role="group" aria-label="Academic level">{(["intuitive","applied","advanced"] as const).map((key) => <button key={key} className={level===key?"selected":""} type="button" aria-pressed={level===key} onClick={()=>setLevel(key)}>{key[0].toUpperCase()+key.slice(1)}</button>)}</div></div>
       <HeatLab level={level}/>
-      <section className="explanation-intro"><div><span className="section-kicker">The idea</span><h2>{content.heading}</h2><p>{content.explanation}</p><div className="insight-note"><span>Observe</span>{content.insight}</div></div><div className="equation-display"><div className="equation-display-label">Governing equation</div><div className="large-equation"><MathFormula latex={String.raw`\frac{\partial T}{\partial t}=\alpha\nabla^2 T`} /></div><div className="equation-caption">Time change = diffusivity × spatial curvature</div><div className="equation-details"><span>α — thermal diffusivity (m²/s)</span><span>T — temperature (K)</span></div></div></section>
-      <section className="below-lab"><div><span className="section-kicker">Behind the model</span><h2>What the simulation assumes.</h2><p>This first computational prototype represents a homogeneous, isotropic, thin plate with constant thermal diffusivity, a prescribed initial warm region, insulated edges, and no ongoing heat generation. The numerical model is deliberately limited to make each assumption inspectable.</p></div><div className="coming-next"><span>Next in the laboratory</span><h3>Cinematic mathematical explanations</h3><p>Manim-rendered equation transformations and narrated conceptual sequences are planned as the complementary teaching layer. They are not yet available in this prototype.</p><a href="https://github.com/fabiandiego/Equation_explorer" target="_blank" rel="noreferrer">Follow development <MoveUpRight size={15}/></a></div></section>
+      <HeatLesson level={level}/>
     </div>
   </main>;
 }

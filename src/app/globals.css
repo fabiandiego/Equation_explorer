@@ -63,3 +63,92 @@
 .lab-status,.advanced-stats strong,.plate-toolbar{font-variant-numeric:tabular-nums}
 @media(max-width:990px){.lab-grid{grid-template-columns:1fr}.lab-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 25px}.experiment-steps,.observation-panel{grid-column:1/-1}.lab-controls .control-group{margin-bottom:20px}}
 @media(max-width:680px){.heat-hero-grid{padding:14px 0 10px}.heat-hero h1{font-size:clamp(48px,11vw,70px)}.heat-lead{font-size:15px}.heat-hero{padding-bottom:4px}.content-area>.level-bar{align-items:stretch;padding:12px;gap:9px;margin-bottom:12px}.level-bar>span{display:block}.level-bar>span small{display:block;margin-top:2px}.lab-feature{padding:15px;border-radius:12px}.lab-topline{align-items:flex-start}.lab-topline h2{font-size:35px}.lab-status{padding:8px 10px}.lab-controls{display:block}.experiment-steps,.observation-panel{grid-column:auto}.plate-frame{padding:10px}.plate-toolbar{font-size:11px}.plate-hint{font-size:10px}.explanation-intro{padding:55px 0}.profile-panel{padding:15px}.scenario-options{grid-template-columns:1fr}.plate-crosshair span{font-size:10px}}
+
+/* Heat Equation scientific textbook */
+.heat-textbook{padding:110px 0 40px;scroll-margin-top:30px}
+.lesson-header{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,.6fr);gap:10%;padding-bottom:43px;border-bottom:1px solid #354259;align-items:end}
+.lesson-overline,.lesson-section-label{color:#e6b28d;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.lesson-header h2{font:400 clamp(36px,4.5vw,62px)/1.08 'DM Serif Display',Georgia,serif;letter-spacing:-.026em;max-width:720px;margin:13px 0 20px}
+.lesson-header p:not(.lesson-overline){color:#b8c7d8;max-width:690px;font-size:16px;line-height:1.75;margin:0}
+.lesson-level-caption{padding:21px 24px;background:#172238;border-radius:12px;display:grid;gap:8px}
+.lesson-level-caption span{font-size:11px;color:#94a9c2;letter-spacing:.07em;text-transform:uppercase}
+.lesson-level-caption strong{font-size:18px;color:#f6d7b9;font-family:'DM Serif Display',Georgia,serif;font-weight:400}
+.lesson-level-caption small{color:#aebed1;line-height:1.6}
+.lesson-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(38px,6vw,100px);align-items:start}
+.lesson-nav{position:sticky;top:24px;padding:36px 0;display:flex;flex-direction:column;gap:2px}
+.lesson-nav span{font-size:10px;color:#e8b58d;letter-spacing:.12em;font-weight:700;margin-bottom:12px}
+.lesson-nav a{font-size:13px;line-height:1.35;color:#a4b8d0;padding:10px 12px;border-radius:6px;transition:color .15s,background .15s}
+.lesson-nav a:hover,.lesson-nav a:focus-visible{background:#1d2b42;color:#ffe3c9}
+.lesson-body{min-width:0}
+.lesson-section{scroll-margin-top:28px;padding:64px 0 74px;border-bottom:1px solid #344157}
+.lesson-section>h3{font:400 clamp(29px,3.3vw,46px)/1.15 'DM Serif Display',Georgia,serif;letter-spacing:-.018em;margin:10px 0 25px;max-width:760px}
+.lesson-section>p,.lesson-body .worked-example p,.lesson-body .geometry-list p,.lesson-body .variant-list p,.condition-table p{font-size:15px;line-height:1.85;color:#bac9db;max-width:73ch;margin:0 0 19px}
+.lesson-section p strong{color:#f2e7da}
+.lesson-section em{color:#f0d7c0}
+.lesson-equation{overflow-x:auto;padding:23px 16px;margin:27px 0;background:#18233a;color:#ffe1c7;border-radius:9px;text-align:center;font-size:clamp(16px,1.7vw,23px)}
+.lesson-equation-small{font-size:16px;padding:20px 12px;background:#1a2940;margin:17px 0}
+.lesson-equation .katex-display{margin:0;width:max-content;min-width:100%}
+.lesson-equation .katex{white-space:nowrap}
+.lesson-definition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#34445c;border:1px solid #34445c;border-radius:10px;overflow:hidden;margin:30px 0}
+.lesson-definition-grid>div{background:#141e31;padding:23px}
+.lesson-definition-grid strong{display:block;color:#ffe0bc;font-size:19px;margin-bottom:7px}
+.lesson-definition-grid span{color:#e0e8f2;font-size:13px;font-weight:700}
+.lesson-definition-grid p{color:#aabbd0;font-size:13px;line-height:1.6;margin:8px 0 0}
+.lesson-depth-note{display:flex;align-items:flex-start;gap:14px;background:#202b3d;padding:20px 23px;border-radius:9px;margin:30px 0}
+.lesson-depth-note>svg{flex-shrink:0;margin-top:2px;color:#edba98}
+.lesson-depth-note strong{display:block;color:#f5cfab;font-size:13px;margin-bottom:7px}
+.lesson-depth-note p{font-size:14px;line-height:1.7;color:#c7d3e0;margin:0}
+.lesson-check{padding:23px 26px;border:1px solid #52617b;border-radius:11px;margin:33px 0;background:#111c2f}
+.lesson-check>div:first-child{display:flex;align-items:center;gap:10px;color:#f3c29b}
+.lesson-check p{color:#c2cfdf;font-size:14px;line-height:1.65;margin:15px 0}
+.lesson-check button{display:inline-flex;align-items:center;gap:9px;background:transparent;border:1px solid #9a7d73;color:#f5cfaf;border-radius:6px;padding:9px 12px;font-size:12px}
+.lesson-check button:hover{background:#2d3143}
+.lesson-check-answer{border-top:1px solid #35465d;padding-top:15px}
+.lesson-steps{counter-reset:heat-steps;list-style:none;padding:0;margin:28px 0}
+.lesson-steps li{counter-increment:heat-steps;position:relative;padding:17px 0 20px 52px;border-top:1px solid #344157;color:#b8c8da;font-size:14px;line-height:1.75}
+.lesson-steps li:before{content:counter(heat-steps);position:absolute;left:0;top:17px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#3a3642;color:#f5d0ac;font-size:13px;font-weight:700}
+.lesson-steps li>strong{display:block;color:#f2e5d8;font-size:15px}
+.lesson-steps .lesson-equation{margin-bottom:0}
+.lesson-callout{display:flex;align-items:flex-start;gap:13px;padding:20px 22px;background:#1b2939;border-radius:8px;margin:28px 0}
+.lesson-callout svg{flex-shrink:0;color:#e6b388;margin-top:2px}
+.lesson-callout p{color:#c7d3de;font-size:14px;line-height:1.75;margin:0}
+.lesson-deep{padding:22px 25px;background:#18243a;color:#c3d2e3;border-radius:9px;margin:30px 0;font-size:14px;line-height:1.75}
+.lesson-deep>strong{color:#f5d4bc}
+.lesson-source{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#efbe99;text-decoration:underline;text-underline-offset:4px;margin-top:9px}
+.worked-example{padding:28px 30px;background:#152136;border-radius:13px;margin:30px 0;border:1px solid #34465d}
+.worked-example>span{font-size:11px;color:#efb789;letter-spacing:.09em;font-weight:700}
+.worked-example h4{font:400 27px/1.15 'DM Serif Display',Georgia,serif;margin:11px 0 20px}
+.worked-example ol{color:#c3cedc;font-size:14px;line-height:1.7;padding-left:20px}
+.worked-example li{margin:9px 0}
+.lesson-result{display:flex;align-items:center;gap:9px;padding:13px 0;color:#e9d4c1!important;border-top:1px solid #3a4b62}
+.lesson-result svg{color:#a5e7b7;flex-shrink:0}
+.lesson-example-note{font-size:13px!important;color:#a1b4c9!important;line-height:1.7!important}
+.geometry-list,.variant-list,.condition-table{display:grid;gap:13px;margin:28px 0}
+.geometry-list article,.variant-list article,.condition-table>div{padding:24px 27px;background:#141f32;border:1px solid #34435a;border-radius:10px;min-width:0}
+.geometry-list article>div{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.geometry-list article>div strong,.variant-list article>strong,.condition-table strong{font-size:17px;color:#f2e4d6}
+.geometry-list article>div span{font-size:12px;color:#e6b289}
+.geometry-sketch{display:block;width:260px;max-width:100%;height:105px;margin:13px 0 7px}
+.geometry-list .lesson-equation,.variant-list .lesson-equation,.condition-table .lesson-equation{margin:13px 0;background:transparent;padding:8px 0;text-align:left}
+.geometry-list .lesson-equation .katex-display,.variant-list .lesson-equation .katex-display,.condition-table .lesson-equation .katex-display{min-width:0}
+.geometry-list p,.variant-list p,.condition-table p{margin:7px 0 0!important;font-size:14px!important}
+.condition-table{grid-template-columns:1fr}
+.validity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:28px 0}
+.validity-grid>div{padding:24px 25px;border-radius:9px;background:#17263a}
+.validity-grid>div:last-child{background:#2a2435}
+.validity-grid span{font-size:11px;letter-spacing:.08em;font-weight:700;color:#bde6ca}
+.validity-grid>div:last-child span{color:#ffc4b1}
+.validity-grid ul{padding-left:19px;margin:12px 0 0;color:#c7d5e3;font-size:13px;line-height:1.8}
+.validity-grid li{margin:7px 0}
+.reference-list{display:grid;gap:1px;background:#34435a;border:1px solid #34435a;border-radius:11px;overflow:hidden;margin:28px 0}
+.reference-list a{display:grid;grid-template-columns:1fr auto;gap:5px 13px;padding:19px 22px;background:#152036}
+.reference-list a:hover{background:#202e46}
+.reference-list strong{font-size:15px;color:#f1e5d8}
+.reference-list span{grid-column:1;color:#a8bbd0;font-size:12px;line-height:1.55}
+.reference-list svg{grid-column:2;grid-row:1/3;color:#ecb991}
+.lesson-ending{padding:28px 30px;background:#302c3c;border-radius:11px;margin-top:40px}
+.lesson-ending>strong{font:400 25px 'DM Serif Display',Georgia,serif;color:#f2d7bd}
+.lesson-ending p{font-size:14px;color:#cfccdf;line-height:1.75;max-width:65ch}
+.lesson-ending a{display:inline-flex;gap:9px;align-items:center;color:#f9c59f;font-size:13px;font-weight:700}
+@media(max-width:1000px){.lesson-layout{grid-template-columns:170px minmax(0,1fr);gap:30px}.lesson-nav a{font-size:12px}}
+@media(max-width:760px){.heat-textbook{padding-top:65px}.lesson-header{grid-template-columns:1fr;gap:24px;padding-bottom:28px}.lesson-header h2{font-size:clamp(34px,7vw,52px)}.lesson-level-caption{padding:16px 20px}.lesson-layout{display:block}.lesson-nav{position:static;display:flex;flex-direction:row;overflow-x:auto;gap:8px;padding:20px 0;scrollbar-width:thin}.lesson-nav span{display:none}.lesson-nav a{white-space:nowrap;background:#1c293d;padding:10px 13px}.lesson-section{padding:46px 0 58px}.lesson-section>h3{font-size:clamp(29px,6vw,40px)}.lesson-equation{font-size:16px}.lesson-equation-small{font-size:14px}.validity-grid,.lesson-definition-grid{grid-template-columns:1fr}.worked-example{padding:22px 17px}.geometry-list article,.variant-list article,.condition-table>div{padding:18px 16px}.lesson-steps li{padding-left:39px}.lesson-steps li:before{width:27px;height:27px}.lesson-steps .lesson-equation{margin-left:-35px}.reference-list a{padding:18px 15px}}
