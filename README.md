@@ -61,6 +61,7 @@ The detailed technical design remains open.
 | Document | Who it's for | What it contains |
 | --- | --- | --- |
 | **[Project specification and AI handoff](docs/PROJECT_SPEC.md)** | Contributors, maintainers, and AI coding assistants | Confirmed decisions, proposed architecture, scientific standards, possible folder structure, unresolved questions, and a decision log |
+| **[Heat Equation page brief](docs/HEAT_EQUATION_PAGE_BRIEF.md)** | Designers, researchers, and implementation agents | Proposed 2D plate experiment, progressive controls, page hierarchy, and open design choices |
 | **[Product context](PRODUCT.md)** | Designers, contributors, and AI design assistants | Durable product purpose, audiences, capabilities, constraints, and guiding principles |
 | **[README.md](README.md)** | Everyone visiting the repository | Project purpose, goals, current state, and entry point to deeper documentation |
 
