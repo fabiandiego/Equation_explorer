@@ -31,6 +31,10 @@ The aesthetics should reflect the science. A fluid mechanics equation might reve
 
 **Confirmed visual direction: a hybrid of equation-native aesthetics and a consistent editorial interface (A + C).** Each equation may have its own color palette, scientific motifs, animation language, and immersive visualization, while site navigation, content hierarchy, typography conventions, academic-level switching, and laboratory controls remain recognizable. Specific layouts and visual assets are still to be designed.
 
+### Animation approach
+
+**Confirmed:** Equation Explorer will combine **Manim-rendered cinematic mathematical explanations** with **browser-native interactive laboratories**. Manim sequences explain concepts through animated transformations of equations, graphs, and geometric objects; interactive React/Canvas/WebGL views remain responsive to live learner input. The heat equation will be the first use of this hybrid approach.
+
 ## First explorations
 
 The initial collection will be **multidisciplinary**. **The heat equation is confirmed as the first flagship equation experience**; its physical setup and lab details are still being designed. Additional candidates under consideration include:
