@@ -6,6 +6,7 @@ import type { LearningLevel } from "./HeatLab";
 import MathFormula from "./MathFormula";
 import { insulatedBarMode, steadyWallHeatRate } from "@/lib/heat-examples";
 import { GeometryExplorer, HeatBarTimeExplorer, HeatDerivationStepper, HeatWallCalculator } from "./HeatLearningTools";
+import { FourierFlowExplorer, StencilExplorer } from "./HeatConceptAnimations";
 
 const sections = [
   ["meaning", "Why heat spreads"],
@@ -59,6 +60,7 @@ export default function HeatLesson({ level }: { level: LearningLevel }) {
         <p>Imagine a thin, motionless solid plate. If its middle is warmer than its surroundings, microscopic energy transfers from the hotter region toward cooler neighbors. The center loses energy; nearby material gains it. Eventually the temperature becomes more uniform.</p>
         <p>The temperature <em>gradient</em> describes how rapidly temperature changes with position. Fourier’s law says that, in an ordinary isotropic conducting material, the heat-flux vector points opposite that gradient:</p>
         <Eq latex={String.raw`\mathbf q''=-k\nabla T`}/>
+        <FourierFlowExplorer/>
         <p>Here <strong>q″</strong> is heat flux in W/m², <strong>k</strong> is conductivity in W/(m·K), and <strong>∇T</strong> has units K/m. The minus sign is physical: spontaneous conductive heat flow is directed toward lower temperature.</p>
         <DepthNote level={level}><p>{advanced ? "Fourier’s law is a constitutive relationship, not an independent conservation law. Combining it with local energy conservation yields the governing evolution equation." : applied ? "The size of k controls how much heat flows for a given temperature gradient. Diffusivity α instead controls how quickly a temperature field changes with time." : "A steep temperature difference transfers energy more strongly than a gentle one. Look at the sampling curve: its steep sides mark strong gradients."}</p></DepthNote>
         <CheckQuestion question="If a plate is warm everywhere at exactly the same temperature, does heat diffuse within it?" answer="No net conduction occurs." explanation="Without a spatial temperature gradient, Fourier’s law gives zero conductive heat flux—even though the plate may still exchange heat with its surroundings."/>
@@ -69,6 +71,7 @@ export default function HeatLesson({ level }: { level: LearningLevel }) {
         <div className="lesson-definition-grid"><div><strong>T(x, y, z, t)</strong><span>Temperature</span><p>The unknown scalar field, measured in kelvin (K).</p></div><div><strong>t</strong><span>Time</span><p>Elapsed physical time, measured in seconds (s).</p></div><div><strong>α = k/(ρcₚ)</strong><span>Thermal diffusivity</span><p>Material property, measured in m²/s.</p></div><div><strong>∇²T</strong><span>Laplacian</span><p>Sum of second spatial derivatives, measured in K/m².</p></div></div>
         <p>Why curvature? A point can be warmer than its neighbors, colder than them, or between equally distributed temperatures. The Laplacian measures whether the surrounding temperature profile bends above or below the local value. Positive curvature tends to warm the point; negative curvature tends to cool it.</p>
         <Eq latex={String.raw`\nabla^2T=\frac{\partial^2T}{\partial x^2}+\frac{\partial^2T}{\partial y^2}+\frac{\partial^2T}{\partial z^2}`} small/>
+        <StencilExplorer/>
         <p>Dimensional check: m²/s × K/m² = K/s, exactly the units of ∂T/∂t. This catches many common modeling errors.</p>
         <DepthNote level={level}><p>{advanced ? "The simple α∇²T form requires constant isotropic k and volumetric heat capacity ρcₚ, no bulk motion, and no source. A more general conservation form appears in the derivation below." : applied ? "The characteristic diffusion time across length L scales as tᵈ ≈ L²/α. Doubling L increases the time scale by roughly four, all else equal." : "A tiny hot patch smooths quickly; a much larger hot patch takes longer. Heat must redistribute over a larger distance."}</p></DepthNote>
       </LessonSection>

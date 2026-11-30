@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw, SkipForward, SlidersHorizontal, Target } from "lucide-react";
 import { advanceHeat, createGaussianField, fieldStats, stabilityLimit, type HeatConfig } from "@/lib/heat";
+import { fieldFluxArrows } from "@/lib/heat-diagnostics";
+import { HeatFieldOverlay, TemperatureSurface, type FieldView } from "./HeatFieldViews";
 
 export type LearningLevel = "intuitive" | "applied" | "advanced";
 
@@ -75,6 +77,7 @@ export default function HeatLab({ level }: { level: LearningLevel }) {
   const [peak, setPeak] = useState(PEAK);
   const [safety, setSafety] = useState(0.68);
   const [row, setRow] = useState(Math.floor(HEIGHT / 2));
+  const [viewMode, setViewMode] = useState<FieldView>("temperature");
   const [field, setField] = useState(() => createGaussianField(WIDTH, HEIGHT));
   const [running, setRunning] = useState(false);
   const [time, setTime] = useState(0);
@@ -117,6 +120,8 @@ export default function HeatLab({ level }: { level: LearningLevel }) {
   }, [running, advance]);
 
   const stats = fieldStats(field);
+  const gradients = fieldFluxArrows(field, WIDTH, HEIGHT, 1 / WIDTH, 1 / HEIGHT, 5);
+  const strongestGradient = Math.max(0, ...gradients.map((arrow) => arrow.magnitude));
   const observation = time === 0
     ? "A warmer region is surrounded by cooler material. Start the experiment and watch the gradient change."
     : stats.max > AMBIENT + (peak - AMBIENT) * .55
@@ -127,8 +132,13 @@ export default function HeatLab({ level }: { level: LearningLevel }) {
     <div className="lab-topline"><div><h2>The living plate<span className="lab-title-dot">.</span></h2><p>One square meter. Insulated edges. A temperature difference that sets everything in motion.</p></div><div className="lab-status"><span className={running ? "live-dot active" : "live-dot"}/>{running ? "Simulating" : time === 0 ? "Ready to explore" : "Paused"} · {time.toFixed(2)} s</div></div>
     <div className="lab-grid">
       <div className="lab-main">
-        <div className="plate-frame"><div className="plate-toolbar"><span>Temperature field · T(x, y, t)</span><span>INSULATED · 1 × 1 m</span></div><TemperatureCanvas field={field} peak={peak} row={row} setRow={setRow}/><div className="scale-row"><span>293 K · Cool</span><div className="temperature-scale"/><span>{peak} K · Hot</span></div><div className="plate-hint"><Target size={14}/><label htmlFor="sample-height">Sample at y = {((row + .5) / HEIGHT).toFixed(2)} m</label><input aria-label="Sampling height on plate" id="sample-height" type="range" min="0" max={HEIGHT - 1} value={row} onChange={(event) => setRow(Number(event.target.value))}/></div></div>
+        <div className="plate-frame"><div className="plate-toolbar"><span>Temperature field · T(x, y, t)</span><span>INSULATED · 1 × 1 m</span></div>
+          <div className="field-view-switch" role="group" aria-label="Scientific visualization mode">{(["temperature","contours","flux","surface"] as const).map((mode) => <button type="button" key={mode} aria-pressed={viewMode===mode} className={viewMode===mode?"selected":""} onClick={()=>setViewMode(mode)}>{mode === "temperature" ? "Temperature" : mode === "contours" ? "Isotherms" : mode === "flux" ? "Heat flow" : "3D surface"}</button>)}</div>
+          <div className="field-viewport">{viewMode === "surface" ? <TemperatureSurface field={field} width={WIDTH} height={HEIGHT} peak={peak}/> : <div className="field-stack"><TemperatureCanvas field={field} peak={peak} row={row} setRow={setRow}/>{(viewMode === "contours" || viewMode === "flux") && <HeatFieldOverlay field={field} width={WIDTH} height={HEIGHT} peak={peak} mode={viewMode}/>}</div>}</div>
+          <p className="field-caption">{viewMode === "surface" ? "Temperature is mapped to visual height; the physical plate remains flat and the PDE is two-dimensional." : viewMode === "flux" ? "Arrows show the direction of −∇T. Arrow length represents temperature-gradient magnitude in K/m, not absolute heat flux." : viewMode === "contours" ? "Contours connect equal temperatures in the current numerical solution." : "Tap the plate to select a cross-section. Every frame is computed by the 2D diffusion solver."}</p>
+          <div className="scale-row"><span>293 K · Cool</span><div className="temperature-scale"/><span>{peak} K · Hot</span></div><div className="plate-hint"><Target size={14}/><label htmlFor="sample-height">Sample at y = {((row + .5) / HEIGHT).toFixed(2)} m</label><input aria-label="Sampling height on plate" id="sample-height" type="range" min="0" max={HEIGHT - 1} value={row} onChange={(event) => setRow(Number(event.target.value))}/></div></div>
         <div className="profile-panel"><div className="profile-heading"><strong>Inside the field</strong><span>Temperature at y = {((row + .5) / HEIGHT).toFixed(2)} m · K</span></div><ProfileGraph field={field} peak={peak} row={row}/></div>
+        <div className="lab-diagnostics" aria-label="Synchronized numerical diagnostics"><div><span>Mean temperature · K</span><strong>{stats.mean.toFixed(2)}</strong><small>Conserved by insulated boundaries</small></div><div><span>Hottest cell · K</span><strong>{stats.max.toFixed(2)}</strong><small>Decreases as the hotspot diffuses</small></div><div><span>Maximum |∇T| · K/m</span><strong>{strongestGradient.toFixed(1)}</strong><small>Sets the conductive flow tendency</small></div></div>
       </div>
       <aside className="lab-controls" aria-label="Simulation controls">
         <div className="experiment-steps"><span>YOUR EXPERIMENT</span><strong>{level === "intuitive" ? "01 · Watch the change" : level === "applied" ? "02 · Change the physics" : "03 · Inspect the solver"}</strong></div>

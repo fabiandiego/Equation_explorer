@@ -156,3 +156,8 @@ A formal contribution guide and project license remain to be decided.
 ---
 
 **Equation Explorer** · From symbols to understanding.
+## Laboratory-first Heat Equation update
+
+The Heat Equation experience now starts with a scientific laboratory. Switch live temperature, isotherm, gradient-direction and perspective temperature-height views of the same insulated, source-free 2D numerical field; inspect synchronized temperature profiles, mean, peak, and gradient diagnostics. The textbook adds interactive Fourier-law and finite-difference-stencil explanations alongside its derivation, wall calculator, analytical transient bar and geometry explorer.
+
+The perspective surface is **temperature plotted as height**, not an elastic plate deformation or a three-dimensional heat solver. See [the design specification](docs/superpowers/specs/2026-11-30-laboratory-first-heat-design.md) and [implementation plan](docs/superpowers/plans/2026-11-30-laboratory-first-heat.md).
