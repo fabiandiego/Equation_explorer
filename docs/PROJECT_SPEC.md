@@ -5,6 +5,15 @@
 > Repository: https://github.com/fabiandiego/Equation_explorer
 > Purpose: A durable, implementation-oriented summary of decisions made with the project owner. Future AI agents should read this file before proposing architecture, features, or changes.
 
+## Documentation map and maintenance contract
+
+- **[README.md](../README.md)** is the human-facing repository cover: vision, goals, current maturity, high-level stack, contributor orientation, and links.
+- **This document** is the detailed handoff for maintainers and AI agents: confirmed decisions, proposals, constraints, open questions, engineering standards, and decision history.
+- Every AI agent should start at README.md, follow the link here, and then inspect the actual repository and any newer documentation linked from here.
+- **Keep both files synchronized.** When a project change affects both public messaging and detailed requirements, edit README.md and this specification **in the same pull request**. Update only the affected file when the change is genuinely specific to its audience.
+- As new durable documents appear (architecture decision records, implementation plans, design system, content schemas, testing/deployment guides), link them from this section and expose major entry points from README.md.
+- Never claim a feature is implemented simply because it is described as envisioned, proposed, or approved.
+
 ## 1. Product vision — confirmed
 
 **Equation Explorer** is a visually beautiful, multidisciplinary scientific encyclopedia integrated with an interactive computational laboratory. Its purpose is to support science education and let readers understand famous equations through rigorous explanations, graphical intuition, manipulation of parameters, and primary scientific literature.
@@ -184,7 +193,7 @@ Ask the owner before fixing consequential choices. Make small implementation dec
 
 ## 10. Instructions to future AI agents
 
-1. **Read this document first.** Treat sections labeled *confirmed* as decisions made by the owner; treat *proposed*, *recommended*, and *open* items as unapproved.
+1. **Read [README.md](../README.md), then this document.** Treat sections labeled *confirmed* as decisions made by the owner; treat *proposed*, *recommended*, and *open* items as unapproved.
 2. Inspect the actual repository and its current code before editing; this document may lag behind implementation.
 3. Never invent user approval. Before changing architecture, scope, or major design direction, present trade-offs and request a decision.
 4. Keep scientific correctness and educational quality as core product requirements, not post-launch polish.
