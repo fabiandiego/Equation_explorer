@@ -1,6 +1,6 @@
 # Heat Equation Page — UX and Scientific Design Brief
 
-> **Status: Proposed for owner approval — not an implementation authorization.**
+> **Status: Design reference.** A limited first browser-side prototype now implements the insulated-plate model and selected controls on a feature branch. The complete cinematic sequence, advanced boundary-condition editing, and production visual direction remain subject to review.
 > **Date:** 2026-11-30
 > **Product context:** [PRODUCT.md](../PRODUCT.md)
 > **Project specification:** [PROJECT_SPEC.md](PROJECT_SPEC.md)
