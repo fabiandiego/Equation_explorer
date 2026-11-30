@@ -33,7 +33,7 @@ The aesthetics should reflect the science. A fluid mechanics equation might reve
 
 ## First explorations
 
-The initial collection will be **multidisciplinary**. Candidates under consideration include:
+The initial collection will be **multidisciplinary**. **The heat equation is confirmed as the first flagship equation experience**; its physical setup and lab details are still being designed. Additional candidates under consideration include:
 
 | Field | Equation | Possible interactive experiment |
 | --- | --- | --- |
