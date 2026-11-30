@@ -8,6 +8,7 @@
 ## Documentation map and maintenance contract
 
 - **[README.md](../README.md)** is the human-facing repository cover: vision, goals, current maturity, high-level stack, contributor orientation, and links.
+- **[PRODUCT.md](../PRODUCT.md)** is the durable Impeccable product context: audience, purpose, operating setting, capabilities, constraints, and product principles. It does not decide detailed visual styling.
 - **This document** is the detailed handoff for maintainers and AI agents: confirmed decisions, proposals, constraints, open questions, engineering standards, and decision history.
 - Every AI agent should start at README.md, follow the link here, and then inspect the actual repository and any newer documentation linked from here.
 - **Keep both files synchronized.** When a project change affects both public messaging and detailed requirements, edit README.md and this specification **in the same pull request**. Update only the affected file when the change is genuinely specific to its audience.
