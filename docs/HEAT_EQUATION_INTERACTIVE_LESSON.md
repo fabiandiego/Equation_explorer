@@ -26,4 +26,6 @@ Make the nine-chapter scientific textbook teach through manipulation rather than
 
 ## Further work
 
+The laboratory-first iteration adds a temperature-height surface, computed isotherms, heat-flow direction arrows, synchronized mean/peak/gradient readings, and interactive Fourier-law and five-point-stencil diagrams. These are live browser-native renderings, not pre-rendered Manim sequences. The isotherm and arrows derive from the same source-free 2D plate field; the textbook's separate 1D examples keep their own assumptions.
+
 Add active prediction-and-feedback questions, data export, explicit boundary-condition manipulators and numerical convergence experiments in later scoped releases. These are not currently represented as implemented.

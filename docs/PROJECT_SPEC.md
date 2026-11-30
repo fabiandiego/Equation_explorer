@@ -224,6 +224,8 @@ Ask the owner before fixing consequential choices. Make small implementation dec
 
 ## 11. Decision log
 
+**Laboratory-first redesign, 2026-11-30:** The owner approved an immersive Heat Equation experience inspired by a scientific visualization dashboard. The current implementation adds temperature, isotherm, heat-gradient-direction and temperature-height display modes using a single computed 2D field, plus synchronized mean/peak/gradient diagnostics and chapter animations for Fourier's law and the numerical stencil. The underlying PDE remains a source-free constant-α 2D insulated plate, not a 3D conduction model. The surface view encodes temperature as height. Further per-chapter animation work, full 3D camera interaction, arbitrary boundary conditions and Manim video production remain future work. See [design spec](superpowers/specs/2026-11-30-laboratory-first-heat-design.md) and [plan](superpowers/plans/2026-11-30-laboratory-first-heat.md).
+
 | Date | Decision | Status |
 | --- | --- | --- |
 | 2026-11-30 | Equation Explorer integrates scientific encyclopedia and interactive laboratory | Confirmed |
