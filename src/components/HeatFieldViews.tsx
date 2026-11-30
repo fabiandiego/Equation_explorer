@@ -49,7 +49,10 @@ function SurfaceView({ field, width, height, low, high }: { field: Float64Array;
   }
   return <svg viewBox={`0 0 ${SCENE_W} ${SCENE_H}`} className="surface-scene" role="img" aria-label="Perspective temperature-height surface calculated from the current two-dimensional plate temperature field; height is not physical displacement">
     <path d="M111 285L366 173L621 285L366 397Z" fill="#0e1d32" stroke="#7a93ae" strokeOpacity=".7"/>
-    <g>{quads}</g><text x="22" y="34" fill="#D9E8FA" fontSize="17">Height represents T, not plate shape</text><text x="18" y="470" fill="#9DAFC9" fontSize="14">Source-free 2D heat equation · vertical exaggeration for visibility</text>
+    <g>{quads}</g>
+    <g stroke="#B5CCDE" strokeWidth="1.5" fill="none" strokeLinecap="round"><path d="M366 397L633 280M366 397L99 280M366 397V209"/></g>
+    <g fill="#D9E8FA" fontSize="15"><text x="645" y="282">x / m</text><text x="59" y="282">y / m</text><text x="380" y="208">T / K</text><text x="374" y="414" fontSize="12">0</text><text x="590" y="317" fontSize="12">1</text><text x="125" y="317" fontSize="12">1</text><text x="375" y="391" fontSize="12">{low}</text><text x="377" y="240" fontSize="12">{high}</text></g>
+    <text x="22" y="34" fill="#D9E8FA" fontSize="17">Height represents temperature, not physical deformation</text><text x="18" y="470" fill="#9DAFC9" fontSize="14">Source-free 2D heat equation · vertical exaggeration for visibility</text>
   </svg>;
 }
 
