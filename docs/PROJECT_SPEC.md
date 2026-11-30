@@ -94,21 +94,17 @@ This choice was made after comparing Next.js with React + Vite. Key reasons: a c
 
 Do not add Python, FastAPI, PostgreSQL, authentication, or a CMS solely because they appear in this list. Their inclusion is a possible future extension, not a decision to build them.
 
-## 5. Visual identity — confirmed principle, option still open
+## 5. Visual identity — direction confirmed, details open
 
-**Confirmed requirement:** Equation Explorer's aesthetics should **change depending on the equation**. A heat diffusion page should not feel identical to a quantum wavefunction or fluid mechanics page.
+**Confirmed requirement:** Equation Explorer's aesthetics change depending on the equation. The owner selected a **hybrid of A (equation-native themes) and C (consistent editorial shell)**.
 
-At the same time, the site needs a recognizable, accessible, coherent library identity. A shared navigation, typography system, academic-level selector, reading layout, and lab controls are the leading design proposal; equation-specific color palettes, scientific motifs, graphics, and motion can adapt.
+- **Equation-native visual world:** each equation can have its own scientific palette, spatial motif, motion behavior, hero illustration, and interactive graphical environment. A heat equation should feel distinct from a quantum or fluid equation.
+- **Consistent interaction and editorial system:** navigation, information hierarchy, scientific typography, academic-level selector, article structure, accessibility, and fundamental lab controls remain familiar so learners can move across disciplines without relearning the UI.
+- **Design constraint:** thematic variation must not reduce mathematical readability, interaction predictability, contrast, keyboard accessibility, or reduced-motion support.
 
-Three visual strategies were presented for feedback:
+A third option—visual families grouped by discipline—was considered but not selected as the primary direction. The precise brand, typography, page layouts, palettes, animation rules, and equation-specific visual concepts remain open and require design review.
 
-- **A — Equation-native theme:** each equation has a distinct palette, imagery, and animation identity.
-- **B — Discipline families:** related equations share a visual language by scientific subject.
-- **C — Consistent editorial shell:** article layout is stable, with equation-specific accents and hero visualizations.
-
-The assistant recommended a **hybrid of A and C**. **The owner has not yet selected or approved a final visual direction.** Do not represent that hybrid as an approved design.
-
-A temporary visual brainstorming mockup was shown in a local browser session; it is not a production implementation or permanent visual specification.
+Temporary visual brainstorming mockups illustrated the options; they are not production implementations or final visual specifications.
 
 ## 6. Equation-page information architecture — design proposal
 
@@ -181,7 +177,7 @@ Unless the owner changes scope, do **not** assume V1 includes:
 
 ## 9. Important decisions still open
 
-1. **Visual direction:** equation-specific themes vs discipline families vs hybrid editorial shell; detailed homepage and equation-page layout.
+1. **Visual execution:** A + C hybrid is confirmed; detailed brand, design tokens, homepage/equation-page layouts, and equation-specific visual systems remain to be designed.
 2. **First release content:** exact equations and order; choose a realistic flagship equation to validate the full template and lab.
 3. **Navigation and search:** categories, tags, prerequisites, relationships between equations, discovery mechanics.
 4. **Simulation scope:** which labs are purely visual vs numerical; expected fidelity, accuracy, and browser/mobile performance budgets.
@@ -214,4 +210,5 @@ Ask the owner before fixing consequential choices. Make small implementation dec
 | 2026-11-30 | Multidisciplinary first release | Confirmed |
 | 2026-11-30 | Next.js + TypeScript | Confirmed |
 | 2026-11-30 | Aesthetics vary by equation | Confirmed |
+| 2026-11-30 | Visual approach: A + C hybrid (equation-native atmosphere + consistent interface) | Confirmed |
 | 2026-11-30 | Exact design style, first equations, deployment, and detailed backend | Open |
