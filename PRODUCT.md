@@ -44,6 +44,8 @@ The distinguishing mechanism is a single equation experience that connects **thr
 - The first-release content is curated by the owner and collaborators through GitHub. A CMS, community moderation, accounts, and a dedicated simulation server are not initial requirements.
 - The plate geometry and progressive control model are confirmed. Specific initial/boundary conditions, numerical scheme, remaining release equations, hosting, and content schema are still open.
 
+- **Animation architecture (confirmed):** use Python Manim for selected cinematic mathematical explanations and browser-native animation/rendering for interactive laboratory behavior. Video sequences are not substitutes for live parameter-driven simulations.
+
 ## Brand Commitments
 
 - Name: **Equation Explorer**.
