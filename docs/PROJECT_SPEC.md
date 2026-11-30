@@ -13,6 +13,7 @@
 - **[Heat Equation page brief](HEAT_EQUATION_PAGE_BRIEF.md)** specifies the proposed first flagship's scientific experiment, content hierarchy, progressive controls, and open design choices; it is pending owner approval.
 - **[Heat Equation redesign contract](HEAT_EQUATION_REDESIGN.md)** records the plate-first interaction sequence, available controls at each level, accessibility affordances, and current numerical boundaries.
 - **[Heat Equation scientific lesson](HEAT_EQUATION_LESSON.md)** describes the approved interactive-textbook pedagogy, checked SI worked examples, scientific scope, and authoritative sources. It is the content review entry point for the lesson implementation.
+- **[Interactive Heat Equation pedagogy](HEAT_EQUATION_INTERACTIVE_LESSON.md)** records the interactive derivation sequence, variable worked examples, geometry comparisons, and the scientific distinction between analytical teaching tools and the 2D plate solver.
 - **[PRODUCT.md](../PRODUCT.md)** is the durable Impeccable product context: audience, purpose, operating setting, capabilities, constraints, and product principles. It does not decide detailed visual styling.
 - **This document** is the detailed handoff for maintainers and AI agents: confirmed decisions, proposals, constraints, open questions, engineering standards, and decision history.
 - Every AI agent should start at README.md, follow the link here, and then inspect the actual repository and any newer documentation linked from here.
@@ -32,6 +33,8 @@ The two modes belong together on each equation page:
 Users should be able to transition between conceptual understanding and experimentation without leaving the equation's context.
 
 **Approved pedagogical direction (2026-11-30):** The Heat Equation flagship uses an interactive scientific textbook directly after the laboratory. Its chapters cover intuition, symbol and dimensional interpretation, first-law/Fourier derivation, analytical worked problems, geometry-specific forms, boundary conditions, physical variants, validity limits, and scientific literature. Preserve the same scientific principles at all learning levels while adjusting explanation and mathematical depth. This is an editorial architecture decision; proposed additional physical geometries are not automatically implemented in the 2D plate solver.
+
+**Interactive teaching refinement:** The user requested more active learning after the first textbook deployment. The reviewed design adds a staged derivation, parameter-controlled plane-wall calculation, exact transient bar scrubber, and geometry-specific analytical heat-rate explorer. Interactive diagrams and computed results must disclose assumptions and SI units, remain keyboard operable, and must not imply that the existing 2D numerical plate runs those other geometries.
 
 ### Academic adaptation — confirmed
 
