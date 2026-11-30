@@ -5,6 +5,19 @@
 > **Product context:** [PRODUCT.md](../PRODUCT.md)
 > **Project specification:** [PROJECT_SPEC.md](PROJECT_SPEC.md)
 
+## Revised presentation direction — confirmed animation architecture
+
+**The earlier static thermal-plate hero was rejected as boring and insufficiently intuitive.** Do not build it as the opening interaction. The owner wants **Manim-style mathematical storytelling** and confirmed **actual Manim for cinematic explanations plus browser-native interactive labs**.
+
+The opening should lead with a comprehensible mathematical phenomenon, not a decorative heatmap or conventional simulation dashboard:
+
+1. An initially sharp temperature profile evolves and becomes smoother, with axes and temperature/time labels.
+2. Highlight local curvature and the corresponding temporal change; transform the visual explanation into the heat equation, with term-by-term semantic emphasis.
+3. Extend the idea to two spatial dimensions, showing how the Laplacian describes local curvature in both directions.
+4. Transition into the learner-controlled 2D plate laboratory, retaining visual continuity while switching to a live browser-native simulation.
+
+This is a **proposed story sequence**, not an approved shot list. Colors, pacing, composition, presets, and exact physics framing still require owner review. Any Manim-rendered sequence must remain scientifically faithful and accessible; the interactive lab must compute from its actual parameters rather than replay a fixed video.
+
 ## 1. Job, audience, and outcome
 
 The first complete Equation Explorer experience will teach the transient heat equation through a **2D rectangular heated plate**. It should work as a teaching companion and an independent scientific exploration tool for three academic backgrounds.
@@ -86,7 +99,7 @@ Controls must not invite parameter combinations the solver cannot safely handle.
 
 ## 7. Visual and motion direction
 
-The thermal page's scientific world is proposed as **warm amber/coral light and isotherm contours emerging from a restrained dark or neutral editorial shell**. This palette is a proposal, not an approved token set. Motion should express diffusion and smoothing, not arbitrary glowing ornament.
+The thermal page's final palette is **undecided**. The primary design direction is Manim-style mathematical transformations: axes, profiles, curvature, equations, and evolving fields should communicate the phenomenon. Any warm palette or isotherm imagery is optional supporting material, not the lead concept.
 
 - The heatmap is the visual anchor; contour/isotherm motion can reinforce the physics.
 - Scientific labels, scales, and equations maintain high contrast.
@@ -115,7 +128,7 @@ The thermal page's scientific world is proposed as **warm amber/coral light and 
 
 1. Approve the proposed baseline experiment: Gaussian hot region with four insulated edges, source-free.
 2. Decide which alternative boundary presets must ship in V1.
-3. Approve the page composition and thermal visual direction after reviewing a mockup.
+3. Approve the Manim-inspired explanatory story sequence, visual composition, and transition into the live laboratory after reviewing a mockup.
 4. Determine whether optional 3D temperature-surface view belongs in the first milestone or the next.
 5. Choose solver and validation cases, numerical tolerances, mobile performance targets, and scientific references.
 6. Select the build workflow preference: comp-first (visual north star before code) or code-first.
