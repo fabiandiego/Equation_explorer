@@ -25,6 +25,20 @@ npm run typecheck # TypeScript
 npm run build     # static production export to out/
 ```
 
+## GitHub Pages deployment
+
+The repository includes a GitHub Actions workflow in [`.github/workflows/pages.yml`](.github/workflows/pages.yml) that tests, builds, and publishes the static export when changes reach `main` (or when the workflow is dispatched manually).
+
+The project Pages URL will be `https://fabiandiego.github.io/Equation_explorer/` after GitHub Pages is enabled and a deployment succeeds. The build adds `/Equation_explorer` as the application base path only when `GITHUB_PAGES=true`.
+
+To activate it, select **Settings → Pages → Build and deployment → Source: GitHub Actions** in the repository, then merge the deployment workflow into `main` or run it from the Actions tab. This is a repository settings step, separate from committing the workflow.
+
+To reproduce the Pages export locally:
+
+```bash
+GITHUB_PAGES=true npm run build
+```
+
 The prototype uses a **source-free homogeneous 2D plate, insulated edges, and an initial Gaussian hot region**. It computes temperature evolution with a conservative zero-flux stencil and explicit Euler integration; time steps are chosen within the method's stability limit. This numerical model is intentionally narrower than the eventual configurable laboratory.
 
 The [Manim explanation scene source](animations/README.md) is separate from the live browser simulation. No Manim video is included in the prototype yet.
