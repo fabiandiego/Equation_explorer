@@ -6,7 +6,9 @@ Equation Explorer is an open, evolving project to build a beautiful **scientific
 
 An equation is more than a formula to memorize. We want each one to become an explorable experience: understand its meaning, see it in motion, change its parameters, examine its assumptions, and follow the science back to the literature.
 
-> **Project status:** First functional prototype in development. The library and an interactive 2D Heat Equation laboratory are implemented on a feature branch; broader equation coverage and cinematic Manim media are still planned.
+> **Project status:** The first interactive prototype is live on GitHub Pages. The initial library and 2D Heat Equation laboratory are implemented; broader equation coverage, fully configurable advanced experiments, and cinematic Manim media remain planned.
+
+**[Explore the live website](https://fabiandiego.github.io/Equation_explorer/)** · **[Open the Heat Equation laboratory](https://fabiandiego.github.io/Equation_explorer/equations/heat-equation/)**
 
 ## Run the prototype
 
@@ -29,9 +31,9 @@ npm run build     # static production export to out/
 
 The repository includes a GitHub Actions workflow in [`.github/workflows/pages.yml`](.github/workflows/pages.yml) that tests, builds, and publishes the static export when changes reach `main` (or when the workflow is dispatched manually).
 
-The project Pages URL will be `https://fabiandiego.github.io/Equation_explorer/` after GitHub Pages is enabled and a deployment succeeds. The build adds `/Equation_explorer` as the application base path only when `GITHUB_PAGES=true`.
+The live Pages URL is **https://fabiandiego.github.io/Equation_explorer/**. The build adds `/Equation_explorer` as the application base path only when `GITHUB_PAGES=true`.
 
-To activate it, select **Settings → Pages → Build and deployment → Source: GitHub Actions** in the repository, then merge the deployment workflow into `main` or run it from the Actions tab. This is a repository settings step, separate from committing the workflow.
+GitHub Pages is configured to publish from **GitHub Actions**. Subsequent pushes to `main` trigger the deployment workflow. View build and deployment status under the repository's [Actions tab](https://github.com/fabiandiego/Equation_explorer/actions/workflows/pages.yml).
 
 To reproduce the Pages export locally:
 
@@ -42,6 +44,18 @@ GITHUB_PAGES=true npm run build
 The prototype uses a **source-free homogeneous 2D plate, insulated edges, and an initial Gaussian hot region**. It computes temperature evolution with a conservative zero-flux stencil and explicit Euler integration; time steps are chosen within the method's stability limit. This numerical model is intentionally narrower than the eventual configurable laboratory.
 
 The [Manim explanation scene source](animations/README.md) is separate from the live browser simulation. No Manim video is included in the prototype yet.
+
+## Experience design priorities
+
+The current Heat Equation page is a **functional scientific prototype**, not the final teaching experience. The next design iteration should prioritize:
+
+1. **An immediate visual experiment:** make the heated plate the unmistakable focal point, with an obvious first action and an explanation of what changed.
+2. **Progressive laboratory depth:** keep intuitive mode guided, add practical parameter experiments at applied level, and expose meaningful numerical and physical configuration at advanced level. Today the three levels mainly change explanations and displayed diagnostics; they do not yet provide three distinct sets of laboratory controls.
+3. **Coordinated scientific views:** visibly connect positions on the 2D plate to the centerline plot, time evolution, temperature scale, and governing equation.
+4. **Purposeful mathematical motion:** add Manim-rendered cinematic derivations while retaining responsive browser-native interaction for experiments.
+5. **Teaching-ready accessibility:** clear control labels, keyboard use, non-color cues for temperature, responsive layouts, and readable numerical units.
+
+These are **design goals**, not a claim that the features already exist. They retain the confirmed hybrid identity: a distinctive visual world for each equation within a predictable shared interface.
 
 ## What we're building
 
