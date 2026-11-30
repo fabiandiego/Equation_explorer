@@ -110,6 +110,15 @@ A third option—visual families grouped by discipline—was considered but not 
 
 Temporary visual brainstorming mockups illustrated the options; they are not production implementations or final visual specifications.
 
+### Animation system — confirmed
+
+The owner selected a **hybrid Manim + browser-native approach**:
+
+- **Python Manim:** create authored cinematic mathematical explanations, transformations of equations, evolving graphs, and guided concept sequences, generally rendered as media assets.
+- **React/browser-native rendering:** implement live, parameter-driven laboratory interactions using SVG/Canvas/WebGL and appropriate numerical computation. Do not attempt to re-render Manim video for every parameter adjustment.
+- Maintain coherent visual grammar between both experiences: typography, notation, color semantics, easing, time progression, and transitions. Preserve scientific consistency between explanatory clips and numerical lab states.
+- This is a technology-role decision, not a commitment to any particular asset pipeline or renderer implementation. Those remain to be designed.
+
 ## 6. Equation-page information architecture — design proposal
 
 A reusable equation-page template could contain:
