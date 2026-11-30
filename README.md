@@ -1,0 +1,92 @@
+# Equation Explorer
+
+**Understand the equation. Explore the science. Experiment with the world it describes.**
+
+Equation Explorer is an open, evolving project to build a beautiful **scientific encyclopedia and interactive laboratory** around the equations that shape mathematics, physics, engineering, and the natural sciences.
+
+An equation is more than a formula to memorize. We want each one to become an explorable experience: understand its meaning, see it in motion, change its parameters, examine its assumptions, and follow the science back to the literature.
+
+> **Project status:** Early design and planning. The application has not been scaffolded or released yet.
+
+## What we're building
+
+Each equation page is envisioned to combine two complementary experiences:
+
+- **Explore the theory** — interpretations, symbols and SI units, physical intuition, derivations, assumptions, limitations, historical context, applications, and scientific papers.
+- **Experiment in the lab** — interactive 2D/3D graphics, animated figures, parameter controls, plots, and numerical experiments where appropriate.
+
+The explanations adapt to the learner's background:
+
+| Level | Audience | What to expect |
+| --- | --- | --- |
+| **Intuitive** | Beginners and high-school learners | Visual intuition, accessible language, analogies, and animations |
+| **Applied** | Undergraduate science and engineering | Derivations, worked examples, physical assumptions, and parameter exploration |
+| **Advanced** | Graduate students and researchers | Rigorous formulations, numerical methods, boundary conditions, validity limits, and primary research |
+
+The same scientific principles remain accurate at all three levels; only the depth and presentation change.
+
+## A visual identity for every equation
+
+The aesthetics should reflect the science. A fluid mechanics equation might reveal flowing streamlines; a quantum equation, wavefunctions; and a heat equation, evolving thermal fields.
+
+We aim to balance **distinctive equation-specific visual worlds** with consistent navigation, readable scientific typography, and familiar learning controls. The final visual system is still being designed.
+
+## First explorations
+
+The initial collection will be **multidisciplinary**. Candidates under consideration include:
+
+| Field | Equation | Possible interactive experiment |
+| --- | --- | --- |
+| Mechanics | Newton's second law | Forces, acceleration, and trajectories |
+| Electromagnetism | Maxwell's equations | Electric and magnetic fields |
+| Fluid dynamics | Navier–Stokes equations | Velocity fields, vorticity, and Reynolds number |
+| Heat transfer | Heat equation | Transient diffusion and boundary conditions |
+| Relativity | Mass–energy equivalence | The relationship between mass and energy |
+| Quantum mechanics | Schrödinger equation | Wave packets and probability density |
+
+These are **proposed candidates**, not a finalized release roadmap.
+
+## Technology direction
+
+The selected foundation is **Next.js + React + TypeScript**.
+
+The working proposal is to version scientific articles in GitHub, use MDX for text with embedded interactive components, render mathematics with KaTeX, and use Three.js/React Three Fiber and scientific plotting libraries for visualizations.
+
+For the first version, we prefer browser-side simulations where practical. More demanding computation may eventually justify Web Workers, WebAssembly, or a separate Python service. A database, authentication system, and content management dashboard are **not currently required**.
+
+The detailed technical design remains open.
+
+## Documentation — start here
+
+| Document | Who it's for | What it contains |
+| --- | --- | --- |
+| **[Project specification and AI handoff](docs/PROJECT_SPEC.md)** | Contributors, maintainers, and AI coding assistants | Confirmed decisions, proposed architecture, scientific standards, possible folder structure, unresolved questions, and a decision log |
+| **[README.md](README.md)** | Everyone visiting the repository | Project purpose, goals, current state, and entry point to deeper documentation |
+
+### For AI coding assistants
+
+**Read [docs/PROJECT_SPEC.md](docs/PROJECT_SPEC.md) before planning or changing the project.** Then inspect the current repository, its instructions and relevant source files. The specification explicitly distinguishes confirmed owner decisions from recommendations and open questions. Do not treat example code structures, library candidates, or visual mockups as approved implementation instructions.
+
+As the repository grows, follow links in the specification to any architecture decisions, design documents, implementation plans, scientific content conventions, testing guides, and contributing instructions that are added.
+
+### Documentation synchronization policy
+
+**Keep this README and the project specification aligned.**
+
+- Update **README.md** whenever the public vision, scope, headline features, technology choice, project maturity, or contributor entry points change.
+- Update **docs/PROJECT_SPEC.md** whenever decisions, constraints, architecture, scientific standards, or unresolved questions change.
+- When a change affects both, update **both files in the same pull request**.
+- Add links to new durable documentation from the specification; add prominent contributor-facing documents here when useful.
+- Preserve the distinction between **implemented**, **confirmed/planned**, and **proposed** features. Do not advertise unbuilt features as available.
+
+## Contributing
+
+Equation Explorer is intended to be developed collaboratively through GitHub. Early contributions may include design ideas, scientifically rigorous equation explanations, citations, simulations, accessible visualization approaches, and engineering proposals.
+
+Before proposing substantial changes, please read the [project specification](docs/PROJECT_SPEC.md) and open an issue or discussion to align on scope. Scientific accuracy, dimensional consistency, clear assumptions, computational reproducibility, and usable explanations across the three academic levels are foundational goals.
+
+A formal contribution guide, license, testing instructions, and local development setup will be added when the application foundation is established.
+
+---
+
+**Equation Explorer** · From symbols to understanding.
