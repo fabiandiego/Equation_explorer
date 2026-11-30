@@ -41,7 +41,9 @@ These are adjustable **presentation levels, not different physical laws**. Scien
 
 **Confirmed:** The first version will sample famous equations from multiple scientific disciplines rather than focusing on a single subject.
 
-**Proposed starter set, not yet approved as a fixed release commitment:**
+**Confirmed:** The **heat equation** is the first flagship experience, intended to establish the reusable article/lab template. Its physical geometry, initial/boundary conditions, visual treatment, and numerical scope remain open.
+
+**Other proposed starter candidates, not yet approved as a fixed release commitment:**
 
 | Discipline | Candidate equation | Example interactive module |
 | --- | --- | --- |
@@ -178,7 +180,7 @@ Unless the owner changes scope, do **not** assume V1 includes:
 ## 9. Important decisions still open
 
 1. **Visual execution:** A + C hybrid is confirmed; detailed brand, design tokens, homepage/equation-page layouts, and equation-specific visual systems remain to be designed.
-2. **First release content:** exact equations and order; choose a realistic flagship equation to validate the full template and lab.
+2. **First release content:** heat equation is the flagship; choose its physical experiment, numerical scope, and the order of subsequent equations.
 3. **Navigation and search:** categories, tags, prerequisites, relationships between equations, discovery mechanics.
 4. **Simulation scope:** which labs are purely visual vs numerical; expected fidelity, accuracy, and browser/mobile performance budgets.
 5. **Content schema:** MDX organization, equation metadata, references/BibTeX tooling, review rules, source validation.
@@ -211,4 +213,5 @@ Ask the owner before fixing consequential choices. Make small implementation dec
 | 2026-11-30 | Next.js + TypeScript | Confirmed |
 | 2026-11-30 | Aesthetics vary by equation | Confirmed |
 | 2026-11-30 | Visual approach: A + C hybrid (equation-native atmosphere + consistent interface) | Confirmed |
+| 2026-11-30 | Heat equation selected as first flagship equation | Confirmed |
 | 2026-11-30 | Exact design style, first equations, deployment, and detailed backend | Open |
