@@ -8,6 +8,7 @@
 ## Documentation map and maintenance contract
 
 - **[README.md](../README.md)** is the human-facing repository cover: vision, goals, current maturity, high-level stack, contributor orientation, and links.
+- **[Heat Equation page brief](HEAT_EQUATION_PAGE_BRIEF.md)** specifies the proposed first flagship's scientific experiment, content hierarchy, progressive controls, and open design choices; it is pending owner approval.
 - **[PRODUCT.md](../PRODUCT.md)** is the durable Impeccable product context: audience, purpose, operating setting, capabilities, constraints, and product principles. It does not decide detailed visual styling.
 - **This document** is the detailed handoff for maintainers and AI agents: confirmed decisions, proposals, constraints, open questions, engineering standards, and decision history.
 - Every AI agent should start at README.md, follow the link here, and then inspect the actual repository and any newer documentation linked from here.
@@ -42,7 +43,7 @@ These are adjustable **presentation levels, not different physical laws**. Scien
 
 **Confirmed:** The first version will sample famous equations from multiple scientific disciplines rather than focusing on a single subject.
 
-**Confirmed:** The **heat equation** is the first flagship experience, intended to establish the reusable article/lab template. Its physical geometry, initial/boundary conditions, visual treatment, and numerical scope remain open.
+**Confirmed:** The **heat equation** is the first flagship experience, using a **2D heated plate** and **progressive laboratory controls** (guided at beginner level; increasingly configurable at higher levels). See [its design brief](HEAT_EQUATION_PAGE_BRIEF.md). Initial/boundary conditions, visual treatment, and numerical scheme remain open.
 
 **Other proposed starter candidates, not yet approved as a fixed release commitment:**
 
