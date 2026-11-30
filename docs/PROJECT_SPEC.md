@@ -5,6 +5,8 @@
 > Repository: https://github.com/fabiandiego/Equation_explorer
 > Purpose: A durable, implementation-oriented summary of decisions made with the project owner. Future AI agents should read this file before proposing architecture, features, or changes.
 
+> **Implementation status:** A first functional Next.js slice is being developed on a feature branch. The current source tree and README are authoritative for implemented features; this document preserves the broader product requirements and open decisions. The current browser lab is source-free 2D diffusion with insulated boundaries and an initial Gaussian hot region. A Manim source scene exists, but no rendered video is shipped yet.
+
 ## Documentation map and maintenance contract
 
 - **[README.md](../README.md)** is the human-facing repository cover: vision, goals, current maturity, high-level stack, contributor orientation, and links.

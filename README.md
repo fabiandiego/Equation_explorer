@@ -6,7 +6,42 @@ Equation Explorer is an open, evolving project to build a beautiful **scientific
 
 An equation is more than a formula to memorize. We want each one to become an explorable experience: understand its meaning, see it in motion, change its parameters, examine its assumptions, and follow the science back to the literature.
 
-> **Project status:** Early design and planning. The application has not been scaffolded or released yet.
+> **Project status:** First functional prototype in development. The library and an interactive 2D Heat Equation laboratory are implemented on a feature branch; broader equation coverage and cinematic Manim media are still planned.
+
+## Run the prototype
+
+Requires a recent supported Node.js version and npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`. The library is at `/`; the first interactive experiment is at `/equations/heat-equation`.
+
+```bash
+npm test          # numerical and catalog tests
+npm run typecheck # TypeScript
+npm run build     # static production export to out/
+```
+
+## GitHub Pages deployment
+
+The repository includes a GitHub Actions workflow in [`.github/workflows/pages.yml`](.github/workflows/pages.yml) that tests, builds, and publishes the static export when changes reach `main` (or when the workflow is dispatched manually).
+
+The project Pages URL will be `https://fabiandiego.github.io/Equation_explorer/` after GitHub Pages is enabled and a deployment succeeds. The build adds `/Equation_explorer` as the application base path only when `GITHUB_PAGES=true`.
+
+To activate it, select **Settings → Pages → Build and deployment → Source: GitHub Actions** in the repository, then merge the deployment workflow into `main` or run it from the Actions tab. This is a repository settings step, separate from committing the workflow.
+
+To reproduce the Pages export locally:
+
+```bash
+GITHUB_PAGES=true npm run build
+```
+
+The prototype uses a **source-free homogeneous 2D plate, insulated edges, and an initial Gaussian hot region**. It computes temperature evolution with a conservative zero-flux stencil and explicit Euler integration; time steps are chosen within the method's stability limit. This numerical model is intentionally narrower than the eventual configurable laboratory.
+
+The [Manim explanation scene source](animations/README.md) is separate from the live browser simulation. No Manim video is included in the prototype yet.
 
 ## What we're building
 
@@ -37,7 +72,7 @@ The aesthetics should reflect the science. A fluid mechanics equation might reve
 
 ## First explorations
 
-The initial collection will be **multidisciplinary**. **The heat equation is confirmed as the first flagship equation experience**; its physical setup and lab details are still being designed. Additional candidates under consideration include:
+The initial collection will be **multidisciplinary**. **The Heat Equation** is the first implemented interactive experience. Its extended controls and cinematic explanations remain under development. Additional candidates under consideration include:
 
 | Field | Equation | Possible interactive experiment |
 | --- | --- | --- |
@@ -67,6 +102,7 @@ The detailed technical design remains open.
 | **[Project specification and AI handoff](docs/PROJECT_SPEC.md)** | Contributors, maintainers, and AI coding assistants | Confirmed decisions, proposed architecture, scientific standards, possible folder structure, unresolved questions, and a decision log |
 | **[Heat Equation page brief](docs/HEAT_EQUATION_PAGE_BRIEF.md)** | Designers, researchers, and implementation agents | Proposed 2D plate experiment, progressive controls, page hierarchy, and open design choices |
 | **[Product context](PRODUCT.md)** | Designers, contributors, and AI design assistants | Durable product purpose, audiences, capabilities, constraints, and guiding principles |
+| **[Implementation plan](docs/superpowers/plans/2026-11-30-heat-equation-vertical-slice.md)** | Developers and AI agents | Scope, numerical validation, initial page architecture, and remaining engineering work |
 | **[README.md](README.md)** | Everyone visiting the repository | Project purpose, goals, current state, and entry point to deeper documentation |
 
 ### For AI coding assistants
@@ -91,7 +127,7 @@ Equation Explorer is intended to be developed collaboratively through GitHub. Ea
 
 Before proposing substantial changes, please read the [project specification](docs/PROJECT_SPEC.md) and open an issue or discussion to align on scope. Scientific accuracy, dimensional consistency, clear assumptions, computational reproducibility, and usable explanations across the three academic levels are foundational goals.
 
-A formal contribution guide, license, testing instructions, and local development setup will be added when the application foundation is established.
+A formal contribution guide and project license remain to be decided.
 
 ---
 
