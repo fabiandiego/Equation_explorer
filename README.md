@@ -29,7 +29,7 @@ The same scientific principles remain accurate at all three levels; only the dep
 
 The aesthetics should reflect the science. A fluid mechanics equation might reveal flowing streamlines; a quantum equation, wavefunctions; and a heat equation, evolving thermal fields.
 
-We aim to balance **distinctive equation-specific visual worlds** with consistent navigation, readable scientific typography, and familiar learning controls. The final visual system is still being designed.
+**Confirmed visual direction: a hybrid of equation-native aesthetics and a consistent editorial interface (A + C).** Each equation may have its own color palette, scientific motifs, animation language, and immersive visualization, while site navigation, content hierarchy, typography conventions, academic-level switching, and laboratory controls remain recognizable. Specific layouts and visual assets are still to be designed.
 
 ## First explorations
 
