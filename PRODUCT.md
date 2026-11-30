@@ -22,7 +22,7 @@ Which audience is the primary first-release user, and whether teachers need pres
 
 **Equation Explorer** helps people understand famous scientific equations through an integrated **scientific encyclopedia and interactive computational laboratory**. An equation page joins rigorous explanations and references with graphical intuition, adjustable parameters, plots, animations, and physical or numerical experiments where appropriate.
 
-The first release is multidisciplinary. The **heat equation** is the confirmed flagship experience used to establish a reusable equation-page pattern.
+The first release is multidisciplinary. The **heat equation** is the confirmed flagship experience used to establish a reusable equation-page pattern. Its laboratory uses a **2D heated plate**, with **guided beginner controls and increasing configurability at higher levels**. See [the proposed page brief](docs/HEAT_EQUATION_PAGE_BRIEF.md).
 
 ## Positioning
 
@@ -42,7 +42,7 @@ The distinguishing mechanism is a single equation experience that connects **thr
 - Interactive 2D and 3D scientific graphics, plots, charts, and animations.
 - Scientific accuracy, SI units by default, explicit modeling assumptions and boundary conditions, and transparent distinctions between analytical results and approximations.
 - The first-release content is curated by the owner and collaborators through GitHub. A CMS, community moderation, accounts, and a dedicated simulation server are not initial requirements.
-- Exact heat-transfer experiment, numerical scope, remaining release equations, hosting, and content schema are still open.
+- The plate geometry and progressive control model are confirmed. Specific initial/boundary conditions, numerical scheme, remaining release equations, hosting, and content schema are still open.
 
 ## Brand Commitments
 
