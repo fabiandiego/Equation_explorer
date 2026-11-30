@@ -152,3 +152,55 @@
 .lesson-ending a{display:inline-flex;gap:9px;align-items:center;color:#f9c59f;font-size:13px;font-weight:700}
 @media(max-width:1000px){.lesson-layout{grid-template-columns:170px minmax(0,1fr);gap:30px}.lesson-nav a{font-size:12px}}
 @media(max-width:760px){.heat-textbook{padding-top:65px}.lesson-header{grid-template-columns:1fr;gap:24px;padding-bottom:28px}.lesson-header h2{font-size:clamp(34px,7vw,52px)}.lesson-level-caption{padding:16px 20px}.lesson-layout{display:block}.lesson-nav{position:static;display:flex;flex-direction:row;overflow-x:auto;gap:8px;padding:20px 0;scrollbar-width:thin}.lesson-nav span{display:none}.lesson-nav a{white-space:nowrap;background:#1c293d;padding:10px 13px}.lesson-section{padding:46px 0 58px}.lesson-section>h3{font-size:clamp(29px,6vw,40px)}.lesson-equation{font-size:16px}.lesson-equation-small{font-size:14px}.validity-grid,.lesson-definition-grid{grid-template-columns:1fr}.worked-example{padding:22px 17px}.geometry-list article,.variant-list article,.condition-table>div{padding:18px 16px}.lesson-steps li{padding-left:39px}.lesson-steps li:before{width:27px;height:27px}.lesson-steps .lesson-equation{margin-left:-35px}.reference-list a{padding:18px 15px}}
+
+/* Active teaching instruments: direct manipulation, calculated feedback, and staged reasoning. */
+.learning-interactive{margin:28px 0 34px;background:#1a283e;border:1px solid #54627a;border-radius:13px;padding:clamp(19px,3vw,30px);color:#e7eef8}
+.interactive-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px;flex-wrap:wrap}
+.interactive-heading>span{font-size:11px;font-weight:700;letter-spacing:.09em;color:#f3bd91}
+.interactive-heading>strong{font-size:12px;color:#c5d5e5;font-weight:500}
+.derivation-step-tabs,.geometry-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.derivation-step-tabs button{border:1px solid #52637d;background:#233450;color:#d0dcea;border-radius:7px;min-width:44px;min-height:44px;font-weight:700}
+.derivation-step-tabs button.active,.geometry-tabs button.selected{background:#f0b58a;color:#20263a;border-color:#f0b58a}
+.derivation-stage{min-height:292px;padding:24px 0 4px}
+.derivation-stage h4,.geometry-active h4{font:400 28px/1.2 'DM Serif Display',Georgia,serif;margin:0 0 12px;color:#fff0df}
+.derivation-stage>p,.geometry-active>p{font-size:14px;line-height:1.7;color:#bacadc;margin:0 0 16px}
+.interactive-formula{padding:18px 13px;margin:18px 0;background:#0e1a2e;border-radius:8px;text-align:center;overflow-x:auto;color:#ffdfb7;font-size:clamp(16px,1.8vw,23px)}
+.interactive-formula .katex-display{width:max-content;min-width:100%;margin:0}
+.interactive-takeaway{padding:13px 17px;background:#303344;border-radius:7px;color:#ffe0c3!important;margin-bottom:0!important}
+.interactive-actions{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #44526b;padding-top:18px}
+.interactive-actions button,.worked-lab-result button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:10px 14px;background:#283a56;border:1px solid #60728d;border-radius:7px;color:#edf4fb;font-size:13px;min-height:44px}
+.interactive-actions button:last-child{background:#eeb68b;color:#192236;border-color:#eeb68b;font-weight:700}
+.interactive-actions button:disabled{opacity:.36;cursor:not-allowed}
+.interactive-actions button:not(:disabled):hover,.worked-lab-result button:hover{filter:brightness(1.13)}
+.lesson-reference-steps{margin:20px 0 30px;color:#cbd9e6;border-top:1px solid #3d4b60;border-bottom:1px solid #3d4b60}
+.lesson-reference-steps>summary{cursor:pointer;min-height:48px;padding:14px 5px;color:#f5c8a5;font-size:13px;font-weight:600}
+.lesson-reference-steps[open]>summary{border-bottom:1px solid #3d4b60}
+.worked-lab-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:25px}
+.worked-lab-controls{display:grid;gap:18px}
+.interactive-range>div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:6px}
+.interactive-range label{font-size:12px;color:#ced9e7}
+.interactive-range output{font-size:12px;color:#f6d1ab;font-variant-numeric:tabular-nums;white-space:nowrap}
+.interactive-range input{width:100%;min-height:25px;accent-color:#f0b58a;cursor:pointer}
+.worked-lab-result{background:#101b2f;border-radius:9px;padding:20px;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.worked-lab-result>span{font-size:10px;letter-spacing:.11em;color:#e6b28d;font-weight:700}
+.worked-lab-result>strong{font:400 clamp(35px,4vw,56px) 'DM Serif Display',Georgia,serif;color:#ffe3c1;margin:8px 0 0;font-variant-numeric:tabular-nums}
+.worked-lab-result>strong small{font-size:22px}
+.worked-lab-result .interactive-formula{width:100%;font-size:17px}
+.worked-lab-result p,.transient-lab>p,.interactive-caveat{font-size:12px;line-height:1.65;color:#b6c8db;margin:0 0 15px}
+.worked-lab-result button{margin-top:auto;font-size:12px}
+.transient-lab-chart{padding:8px 10px 0;background:#101b2e;border-radius:9px;margin-bottom:24px}
+.transient-lab-chart svg{width:100%;height:auto;display:block}
+.transient-lab-readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.transient-lab-readouts div{background:#111f32;padding:16px 12px;border-radius:7px;display:grid;gap:9px}
+.transient-lab-readouts span{font-size:11px;color:#a9bdd3}
+.transient-lab-readouts strong{font-size:18px;color:#ffe0ba;font-variant-numeric:tabular-nums}
+.geometry-tabs button{border:1px solid #57657d;background:#26364e;color:#d9e4f1;border-radius:7px;padding:10px 14px;min-height:44px;font-size:13px}
+.geometry-active{padding:28px 0 7px}
+.geometry-active>span{color:#f0bd91;font-size:11px;letter-spacing:.05em}
+.geometry-active h4{margin:8px 0 15px}
+.geometry-active .interactive-formula{margin:18px 0}
+.geometry-equation-caption{font-size:11px!important;letter-spacing:.08em;text-transform:uppercase;color:#d4b99e!important;margin:15px 0 0!important}
+.geometry-result{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#303548;border-radius:8px;padding:18px;flex-wrap:wrap}
+.geometry-result span{font-size:12px;color:#ced8e5;line-height:1.55;max-width:40ch}
+.geometry-result strong{font-size:25px;font-variant-numeric:tabular-nums;color:#ffe0b8;white-space:nowrap}
+@media(max-width:800px){.worked-lab-layout{grid-template-columns:1fr}.derivation-stage{min-height:0}.transient-lab-readouts{grid-template-columns:1fr}.geometry-tabs button{flex:1}.interactive-formula{font-size:16px}.learning-interactive{padding:17px}}

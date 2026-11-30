@@ -34,3 +34,34 @@ export function insulatedBarMode(input: BarModeExample): { decayFactor: number; 
   const decayFactor = Math.exp(-diffusivity * (Math.PI / length) ** 2 * time);
   return { decayFactor, temperatureK: initialMeanK + amplitudeK * decayFactor * Math.cos(Math.PI * x / length) };
 }
+
+/** SI radial-shell inputs: k [W/(m·K)], radii [m], surface temperatures [K]. */
+export interface RadialShellExample {
+  conductivity: number;
+  innerRadius: number;
+  outerRadius: number;
+  innerK: number;
+  outerK: number;
+}
+
+function validateShell(input: RadialShellExample): void {
+  const { conductivity, innerRadius, outerRadius, innerK, outerK } = input;
+  if (!Number.isFinite(conductivity) || conductivity <= 0) throw new RangeError("Conductivity must be positive and finite");
+  if (![innerRadius, outerRadius].every((value) => Number.isFinite(value) && value > 0) || outerRadius <= innerRadius) {
+    throw new RangeError("Outer radius must exceed positive inner radius");
+  }
+  if (![innerK, outerK].every(Number.isFinite)) throw new RangeError("Surface temperatures must be finite");
+}
+
+/** Steady radial conduction in a long hollow cylinder; length in meters, result in watts. */
+export function cylindricalShellHeatRate(input: RadialShellExample & { length: number }): number {
+  validateShell(input);
+  if (!Number.isFinite(input.length) || input.length <= 0) throw new RangeError("Cylinder length must be positive and finite");
+  return 2 * Math.PI * input.conductivity * input.length * (input.innerK - input.outerK) / Math.log(input.outerRadius / input.innerRadius);
+}
+
+/** Steady radial conduction in a spherical shell; result in watts. */
+export function sphericalShellHeatRate(input: RadialShellExample): number {
+  validateShell(input);
+  return 4 * Math.PI * input.conductivity * (input.innerK - input.outerK) / (1 / input.innerRadius - 1 / input.outerRadius);
+}
