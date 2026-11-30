@@ -22,18 +22,39 @@ export function stabilityLimit(config: Pick<HeatConfig, "alpha" | "dx" | "dy">):
 
 /** Gaussian initial temperature in kelvin; no ongoing heat source. */
 export function createInitialField(width: number, height: number, ambientK = 293, peakK = 373): Float64Array {
+  return createGaussianField(width, height, { ambientK, peakK });
+}
+
+export interface GaussianFieldOptions {
+  /** Background temperature, K. */
+  ambientK?: number;
+  /** Central maximum temperature, K. */
+  peakK?: number;
+  /** Hotspot coordinates as fractions of plate width and height, each in [0, 1]. */
+  centerX?: number;
+  centerY?: number;
+  /** Gaussian standard deviation as a fraction of plate width, > 0. */
+  sigma?: number;
+}
+
+/** Initial Gaussian hotspot in a homogeneous, insulated plate. */
+export function createGaussianField(width: number, height: number, options: GaussianFieldOptions = {}): Float64Array {
+  const { ambientK = 293, peakK = 373, centerX = 0.5, centerY = 0.5, sigma = 0.13 } = options;
   if (!Number.isInteger(width) || !Number.isInteger(height) || width < 3 || height < 3) {
     throw new RangeError("Grid dimensions must be integers of at least 3");
   }
   if (!Number.isFinite(ambientK) || !Number.isFinite(peakK) || peakK < ambientK) {
     throw new RangeError("Temperatures must be finite with peak at least ambient");
   }
+  if (![centerX, centerY].every((value) => Number.isFinite(value) && value >= 0 && value <= 1)) {
+    throw new RangeError("Hotspot center coordinates must lie within the plate");
+  }
+  if (!(sigma > 0) || !Number.isFinite(sigma)) throw new RangeError("Hotspot width must be positive and finite");
   const field = new Float64Array(width * height);
-  const sigma = 0.13;
   for (let y = 0; y < height; y += 1) {
     for (let x = 0; x < width; x += 1) {
-      const nx = (x + 0.5) / width - 0.5;
-      const ny = (y + 0.5) / height - 0.5;
+      const nx = (x + 0.5) / width - centerX;
+      const ny = (y + 0.5) / height - centerY;
       field[y * width + x] = ambientK + (peakK - ambientK) * Math.exp(-(nx * nx + ny * ny) / (2 * sigma * sigma));
     }
   }

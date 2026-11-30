@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Pause, Play, RotateCcw, SlidersHorizontal, ThermometerSun } from "lucide-react";
-import { advanceHeat, createInitialField, fieldStats, stabilityLimit, type HeatConfig } from "@/lib/heat";
+import { Pause, Play, RotateCcw, SkipForward, SlidersHorizontal, Target } from "lucide-react";
+import { advanceHeat, createGaussianField, fieldStats, stabilityLimit, type HeatConfig } from "@/lib/heat";
 
 export type LearningLevel = "intuitive" | "applied" | "advanced";
 
@@ -10,17 +10,23 @@ const WIDTH = 61;
 const HEIGHT = 41;
 const AMBIENT = 293;
 const PEAK = 373;
+type Scenario = "center" | "offset" | "broad";
+const scenarios: Record<Scenario, { label: string; centerX: number; centerY: number; sigma: number }> = {
+  center: { label: "Central hotspot", centerX: 0.5, centerY: 0.5, sigma: 0.13 },
+  offset: { label: "Off-center", centerX: 0.28, centerY: 0.37, sigma: 0.11 },
+  broad: { label: "Wide hotspot", centerX: 0.5, centerY: 0.5, sigma: 0.21 },
+};
 const COLOR_STOPS = [[27, 43, 80], [48, 93, 137], [112, 87, 139], [217, 91, 87], [248, 170, 92], [255, 230, 170]] as const;
 
-function temperatureColor(temperature: number): [number, number, number] {
-  const normalized = Math.max(0, Math.min(1, (temperature - AMBIENT) / (PEAK - AMBIENT)));
+function temperatureColor(temperature: number, peak: number): [number, number, number] {
+  const normalized = Math.max(0, Math.min(1, (temperature - AMBIENT) / (peak - AMBIENT)));
   const scaled = normalized * (COLOR_STOPS.length - 1);
   const index = Math.min(COLOR_STOPS.length - 2, Math.floor(scaled));
   const f = scaled - index;
   return [0, 1, 2].map((channel) => Math.round(COLOR_STOPS[index][channel] * (1 - f) + COLOR_STOPS[index + 1][channel] * f)) as [number, number, number];
 }
 
-function TemperatureCanvas({ field }: { field: Float64Array }) {
+function TemperatureCanvas({ field, peak, row, setRow }: { field: Float64Array; peak: number; row: number; setRow: (value: number) => void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -34,7 +40,7 @@ function TemperatureCanvas({ field }: { field: Float64Array }) {
     if (!sourceContext) return;
     const image = sourceContext.createImageData(WIDTH, HEIGHT);
     for (let i = 0; i < field.length; i += 1) {
-      const rgb = temperatureColor(field[i]);
+      const rgb = temperatureColor(field[i], peak);
       image.data[i * 4] = rgb[0];
       image.data[i * 4 + 1] = rgb[1];
       image.data[i * 4 + 2] = rgb[2];
@@ -44,80 +50,97 @@ function TemperatureCanvas({ field }: { field: Float64Array }) {
     context.clearRect(0, 0, canvas.width, canvas.height);
     context.imageSmoothingEnabled = true;
     context.drawImage(source, 0, 0, canvas.width, canvas.height);
-  }, [field]);
+  }, [field, peak]);
 
-  return <canvas ref={canvasRef} className="temperature-canvas" width={732} height={492} role="img" aria-label="A color-coded 2D plate temperature field. The hot center gradually cools as heat spreads toward the edges." />;
+  return <div className="plate-interactive" onPointerDown={(event) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    setRow(Math.min(HEIGHT - 1, Math.max(0, Math.floor((event.clientY - bounds.top) / bounds.height * HEIGHT))));
+  }}><canvas ref={canvasRef} className="temperature-canvas" width={732} height={492} role="img" aria-label="Computed temperature field on the 2D plate. Select a height to change the cross-section plot."/><div className="plate-crosshair" style={{ top: `${((row + .5) / HEIGHT) * 100}%` }} aria-hidden="true"><span>y = {((row + .5) / HEIGHT).toFixed(2)} m</span></div></div>;
 }
 
-function ProfileGraph({ field }: { field: Float64Array }) {
-  const mid = Math.floor(HEIGHT / 2);
-  const values = Array.from({ length: WIDTH }, (_, x) => field[mid * WIDTH + x]);
-  const points = values.map((value, x) => `${32 + x / (WIDTH - 1) * 456},${142 - (value - AMBIENT) / (PEAK - AMBIENT) * 111}`).join(" ");
-  return <svg className="profile-graph" viewBox="0 0 520 174" role="img" aria-label="Temperature profile along the horizontal centerline">
+function ProfileGraph({ field, peak, row }: { field: Float64Array; peak: number; row: number }) {
+  const values = Array.from({ length: WIDTH }, (_, x) => field[row * WIDTH + x]);
+  const points = values.map((value, x) => `${32 + x / (WIDTH - 1) * 456},${142 - (value - AMBIENT) / (peak - AMBIENT) * 111}`).join(" ");
+  return <svg className="profile-graph" viewBox="0 0 520 174" role="img" aria-label={`Temperature profile along the horizontal section y = ${((row + .5) / HEIGHT).toFixed(2)} m; range ${Math.min(...values).toFixed(1)} to ${Math.max(...values).toFixed(1)} K`}>
     <g stroke="currentColor" strokeOpacity=".12" strokeWidth="1"><path d="M32 30H488M32 86H488M32 142H488M32 30V142M146 30V142M260 30V142M374 30V142M488 30V142"/></g>
     <path d="M32 24V142H494" stroke="currentColor" strokeOpacity=".55" fill="none" />
     <polyline points={points} stroke="#f4a76d" strokeWidth="3" fill="none" strokeLinejoin="round" strokeLinecap="round" />
-    <g fontSize="12" fill="currentColor" opacity=".75"><text x="5" y="35">373</text><text x="5" y="146">293</text><text x="466" y="165">x / m</text><text x="40" y="165">0</text><text x="480" y="165">1</text></g>
+    <g fontSize="12" fill="currentColor" opacity=".75"><text x="5" y="35">{peak}</text><text x="5" y="146">293</text><text x="466" y="165">x / m</text><text x="40" y="165">0</text><text x="480" y="165">1</text></g>
   </svg>;
 }
 
 export default function HeatLab({ level }: { level: LearningLevel }) {
   const [alpha, setAlpha] = useState(0.0008);
-  const [field, setField] = useState(() => createInitialField(WIDTH, HEIGHT, AMBIENT, PEAK));
+  const [scenario, setScenario] = useState<Scenario>("center");
+  const [peak, setPeak] = useState(PEAK);
+  const [safety, setSafety] = useState(0.68);
+  const [row, setRow] = useState(Math.floor(HEIGHT / 2));
+  const [field, setField] = useState(() => createGaussianField(WIDTH, HEIGHT));
   const [running, setRunning] = useState(false);
   const [time, setTime] = useState(0);
   const latestRef = useRef(field);
   const timeRef = useRef(0);
   const alphaRef = useRef(alpha);
+  const safetyRef = useRef(safety);
   alphaRef.current = alpha;
+  safetyRef.current = safety;
 
-  const reset = useCallback(() => {
+  const reset = useCallback((nextScenario = scenario, nextPeak = peak) => {
     setRunning(false);
-    const fresh = createInitialField(WIDTH, HEIGHT, AMBIENT, PEAK);
+    const fresh = createGaussianField(WIDTH, HEIGHT, { ambientK: AMBIENT, peakK: nextPeak, ...scenarios[nextScenario] });
     latestRef.current = fresh;
     timeRef.current = 0;
     setField(fresh);
     setTime(0);
+  }, [scenario, peak]);
+
+  const chooseScenario = (value: Scenario) => { setScenario(value); reset(value, peak); };
+  const choosePeak = (value: number) => { setPeak(value); reset(scenario, value); };
+
+  const advance = useCallback((steps: number) => {
+    const config: HeatConfig = { width: WIDTH, height: HEIGHT, dx: 1 / WIDTH, dy: 1 / HEIGHT, alpha: alphaRef.current, dt: 0 };
+    config.dt = stabilityLimit(config) * safetyRef.current;
+    let next = latestRef.current;
+    for (let step = 0; step < steps; step += 1) next = advanceHeat(next, config);
+    latestRef.current = next;
+    timeRef.current += steps * config.dt;
+    setField(next);
+    setTime(timeRef.current);
   }, []);
 
   useEffect(() => {
     if (!running) return;
     const id = window.setInterval(() => {
-      const config: HeatConfig = { width: WIDTH, height: HEIGHT, dx: 1 / WIDTH, dy: 1 / HEIGHT, alpha: alphaRef.current, dt: 0 };
-      const dt = stabilityLimit(config) * 0.68;
-      config.dt = dt;
-      let next = latestRef.current;
-      for (let step = 0; step < 7; step += 1) next = advanceHeat(next, config);
-      latestRef.current = next;
-      timeRef.current += 7 * dt;
-      setField(next);
-      setTime(timeRef.current);
+      advance(7);
     }, 70);
     return () => window.clearInterval(id);
-  }, [running]);
+  }, [running, advance]);
 
   const stats = fieldStats(field);
-  const levels: { key: LearningLevel; title: string }[] = [
-    { key: "intuitive", title: "Intuitive" },
-    { key: "applied", title: "Applied" },
-    { key: "advanced", title: "Advanced" },
-  ];
+  const observation = time === 0
+    ? "A warmer region is surrounded by cooler material. Start the experiment and watch the gradient change."
+    : stats.max > AMBIENT + (peak - AMBIENT) * .55
+      ? "The warm region is cooling while neighboring cells warm. Temperature differences are shrinking."
+      : "The field is evening out. With insulated boundaries, its mean temperature stays constant.";
 
   return <div className="lab-shell" id="laboratory">
-    <div className="lab-topline"><div><span className="live-label"><span className={running ? "live-dot active" : "live-dot"}/> Live computation</span><h2>Explore the plate</h2><p>Begin with a localized hot region. Watch heat diffuse across a source-free, insulated plate.</p></div><div className="lab-unit">2D · Transient diffusion</div></div>
+    <div className="lab-topline"><div><h2>The living plate<span className="lab-title-dot">.</span></h2><p>One square meter. Insulated edges. A temperature difference that sets everything in motion.</p></div><div className="lab-status"><span className={running ? "live-dot active" : "live-dot"}/>{running ? "Simulating" : time === 0 ? "Ready to explore" : "Paused"} · {time.toFixed(2)} s</div></div>
     <div className="lab-grid">
       <div className="lab-main">
-        <div className="plate-frame"><div className="plate-toolbar"><span>Temperature field T(x, y, t)</span><span>{time.toFixed(1)} s</span></div><TemperatureCanvas field={field}/><div className="scale-row"><span>293 K · Cool</span><div className="temperature-scale"/><span>373 K · Hot</span></div></div>
-        <div className="profile-panel"><div className="profile-heading"><strong>Inside the plate</strong><span>Centerline temperature · K</span></div><ProfileGraph field={field}/></div>
+        <div className="plate-frame"><div className="plate-toolbar"><span>Temperature field · T(x, y, t)</span><span>INSULATED · 1 × 1 m</span></div><TemperatureCanvas field={field} peak={peak} row={row} setRow={setRow}/><div className="scale-row"><span>293 K · Cool</span><div className="temperature-scale"/><span>{peak} K · Hot</span></div><div className="plate-hint"><Target size={14}/><label htmlFor="sample-height">Sample at y = {((row + .5) / HEIGHT).toFixed(2)} m</label><input aria-label="Sampling height on plate" id="sample-height" type="range" min="0" max={HEIGHT - 1} value={row} onChange={(event) => setRow(Number(event.target.value))}/></div></div>
+        <div className="profile-panel"><div className="profile-heading"><strong>Inside the field</strong><span>Temperature at y = {((row + .5) / HEIGHT).toFixed(2)} m · K</span></div><ProfileGraph field={field} peak={peak} row={row}/></div>
       </div>
       <aside className="lab-controls" aria-label="Simulation controls">
-        <div className="control-group"><h3>Time evolution</h3><div className="play-controls"><button className="run-button" type="button" onClick={() => setRunning(!running)}>{running ? <Pause size={18}/> : <Play size={18}/>} {running ? "Pause" : "Start diffusion"}</button><button className="icon-button" type="button" title="Reset experiment" aria-label="Reset experiment" onClick={reset}><RotateCcw size={18}/></button></div><p className="control-hint">The field evolves from its initial temperature distribution.</p></div>
-        <div className="control-group"><div className="control-label"><label htmlFor="diffusivity">Thermal diffusivity</label><strong>{alpha.toExponential(1)} m²/s</strong></div><input id="diffusivity" type="range" min="0.0002" max="0.002" step="0.0002" value={alpha} onChange={(event) => setAlpha(Number(event.target.value))}/><div className="range-labels"><span>Slower</span><span>Faster</span></div><p className="control-hint">Higher diffusivity smooths temperature differences more quickly.</p></div>
+        <div className="experiment-steps"><span>YOUR EXPERIMENT</span><strong>{level === "intuitive" ? "01 · Watch the change" : level === "applied" ? "02 · Change the physics" : "03 · Inspect the solver"}</strong></div>
+        <div className="control-group"><h3>Time evolution</h3><div className="play-controls"><button className="run-button" type="button" onClick={() => setRunning(!running)}>{running ? <Pause size={18}/> : <Play size={18}/>} {running ? "Pause" : time > 0 ? "Continue diffusion" : "Start diffusion"}</button><button className="icon-button" type="button" title="Advance one numerical step" aria-label="Advance one numerical step" onClick={() => {setRunning(false); advance(1);}}><SkipForward size={18}/></button><button className="icon-button" type="button" title="Reset experiment" aria-label="Reset experiment" onClick={() => reset()}><RotateCcw size={18}/></button></div><p className="control-hint">Play continuously, advance one step, or reset.</p></div>
+        <div className="control-group"><h3>{level === "intuitive" ? "Try a different beginning" : "Initial temperature field"}</h3><div className="scenario-options" role="group" aria-label="Initial hotspot scenario">{(Object.keys(scenarios) as Scenario[]).map((key) => <button key={key} type="button" className={scenario === key ? "active" : ""} aria-pressed={scenario === key} onClick={() => chooseScenario(key)}>{scenarios[key].label}</button>)}</div></div>
+        {level !== "intuitive" && <div className="control-group"><div className="control-label"><label htmlFor="diffusivity">Thermal diffusivity</label><strong>{alpha.toExponential(1)} m²/s</strong></div><input id="diffusivity" type="range" min="0.0002" max="0.002" step="0.0002" value={alpha} onChange={(event) => setAlpha(Number(event.target.value))}/><div className="range-labels"><span>Slower</span><span>Faster</span></div><p className="control-hint">Higher diffusivity accelerates physical diffusion.</p></div>}
+        {level === "applied" && <div className="control-group"><div className="control-label"><label htmlFor="peak-heat">Initial peak temperature</label><strong>{peak} K</strong></div><input id="peak-heat" type="range" min="333" max="413" step="10" value={peak} onChange={(event) => choosePeak(Number(event.target.value))}/><div className="range-labels"><span>333 K</span><span>413 K</span></div></div>}
         <div className="control-group"><h3><SlidersHorizontal size={17}/> {level === "intuitive" ? "What to notice" : "Model settings"}</h3>
           {level === "intuitive" ? <p className="control-explanation">The bright central region spreads and fades as nearby colder regions warm. No heat leaves the insulated plate.</p> : <dl className="model-facts"><div><dt>Domain</dt><dd>1 × 1 m</dd></div><div><dt>Edges</dt><dd>Zero heat flux</dd></div><div><dt>Initial condition</dt><dd>Gaussian hot region</dd></div><div><dt>Heat source</dt><dd>None</dd></div></dl>}
-          {level === "advanced" && <div className="advanced-stats"><div><span>Grid</span><strong>{WIDTH} × {HEIGHT}</strong></div><div><span>Stable time step</span><strong>{(stabilityLimit({alpha,dx:1/WIDTH,dy:1/HEIGHT})*.68).toFixed(3)} s</strong></div><div><span>Mean temperature</span><strong>{stats.mean.toFixed(2)} K</strong></div><div><span>Temperature range</span><strong>{stats.min.toFixed(1)}–{stats.max.toFixed(1)} K</strong></div></div>}
+          {level === "advanced" && <><div className="control-label"><label htmlFor="stability-factor">Numerical stability factor</label><strong>{safety.toFixed(2)} × Δtₘₐₓ</strong></div><input id="stability-factor" type="range" min="0.2" max="0.9" step="0.1" value={safety} onChange={(event) => setSafety(Number(event.target.value))}/><div className="advanced-stats"><div><span>Grid</span><strong>{WIDTH} × {HEIGHT}</strong></div><div><span>Time step</span><strong>{(stabilityLimit({alpha,dx:1/WIDTH,dy:1/HEIGHT})*safety).toFixed(4)} s</strong></div><div><span>Mean temperature</span><strong>{stats.mean.toFixed(2)} K</strong></div><div><span>Temperature range</span><strong>{stats.min.toFixed(1)}–{stats.max.toFixed(1)} K</strong></div></div></>}
         </div>
-        <div className="control-foot"><ThermometerSun size={17}/><span>Computed using an explicit finite-difference scheme. The visualization is not a prerecorded animation.</span></div>
+        <div className="observation-panel" role="status" aria-live="polite"><strong>{time === 0 ? "Look for the gradient" : "What changed?"}</strong><p>{observation}</p></div>
       </aside>
     </div>
   </div>;

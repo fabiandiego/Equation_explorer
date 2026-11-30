@@ -11,3 +11,55 @@
 @media(max-width:950px){.library-hero{min-height:0;padding-top:50px;padding-bottom:50px}.collection-grid{grid-template-columns:repeat(2,1fr)}.lab-grid{grid-template-columns:1fr}.lab-controls{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.control-group{margin:0}.control-foot{align-self:center}.heat-hero-grid{min-height:420px}.heat-hero h1{font-size:60px}}
 @media(max-width:680px){.site-header{height:72px}.brand{font-size:17px}.main-nav{gap:16px;font-size:12px}.main-nav a:last-child{display:none}.site-footer{flex-direction:column;margin-top:55px}.library-hero,.heat-hero-grid,.explanation-intro,.below-lab{grid-template-columns:1fr}.library-hero{gap:5px;padding-top:8px}.library-intro{padding:40px 0 0}.library-intro h1{font-size:57px}.library-intro p{font-size:16px}.hero-art{transform:none;margin:0 -18px}.section-heading{align-items:start;flex-direction:column;gap:2px}.section-heading>p{max-width:none}.collection-grid{grid-template-columns:1fr}.equation-figure{height:170px}.equation-card p{min-height:auto}.teaching-note{margin-top:24px}.heat-hero{padding-bottom:45px}.heat-hero-grid{gap:0}.math-scene{margin:20px -12px 0}.heat-hero h1{font-size:62px}.level-bar{flex-direction:column;align-items:stretch;gap:11px}.level-options{width:100%}.level-options button{flex:1;padding:9px 7px}.explanation-intro{gap:28px;padding:55px 0}.large-equation{font-size:clamp(25px,7vw,38px)}.lab-topline{flex-direction:column}.lab-unit{margin:0}.lab-controls{display:block}.control-group{margin-bottom:22px}.profile-heading{flex-direction:column}.scale-row{font-size:10px;gap:7px}.below-lab{margin-top:55px;gap:25px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Heat Equation: plate-first laboratory world */
+.heat-page{background:radial-gradient(ellipse 65% 540px at 80% 70px,#30223b 0%,#10172a 72%,#0b1020 100%)}
+.heat-hero{padding-top:26px;padding-bottom:18px}
+.heat-hero-grid{grid-template-columns:1fr;min-height:0;max-width:1020px;gap:0;padding:34px 0 14px}
+.heat-hero h1{font-size:clamp(49px,6.5vw,88px);line-height:1.01;max-width:850px;margin:12px 0 17px}
+.heat-lead{max-width:720px;font-size:17px;line-height:1.6;margin:0 0 19px}
+.heat-hero .math-scene{display:none}
+.heat-hero .primary-button{padding:11px 16px;font-size:13px;background:transparent;border:1px solid #a67c68;color:#f1c19f}
+.heat-hero .primary-button:hover{background:#283044}
+.content-area>.level-bar{margin:10px 0 20px;padding:12px 18px;border:1px solid #354157;border-radius:12px;background:#131d30;position:relative;top:auto}
+.level-bar>span small{font-size:12px;font-weight:400;color:#8497b2}
+.lab-feature{padding:clamp(20px,3vw,40px);border-color:#566078;background:linear-gradient(145deg,#18243a,#101827 75%);box-shadow:0 24px 75px -50px #000b}
+.lab-topline{align-items:center;margin-bottom:22px}
+.lab-topline h2{font-size:clamp(30px,3.3vw,45px);letter-spacing:-.02em;margin:0 0 8px}
+.lab-title-dot{color:#f5a16f}
+.lab-topline p{max-width:650px;font-size:14px;line-height:1.65}
+.lab-status{display:flex;align-items:center;gap:10px;white-space:nowrap;color:#c6d4e4;font-size:12px;background:#0d1627;padding:11px 15px;border-radius:6px;font-variant-numeric:tabular-nums}
+.lab-grid{grid-template-columns:minmax(0,1.6fr) minmax(290px,.85fr);gap:26px}
+.plate-frame{padding:15px;background:#080f1d;border-color:#43506a}
+.plate-interactive{position:relative;overflow:hidden;border-radius:6px;cursor:crosshair;touch-action:pan-y}
+.temperature-canvas{border-radius:0}
+.plate-crosshair{position:absolute;left:0;right:0;pointer-events:none;border-top:2px dashed #fff9;box-shadow:0 1px 1px #0008}
+.plate-crosshair span{position:absolute;right:8px;bottom:5px;background:#0b1529da;border-radius:4px;padding:3px 7px;font:11px 'DM Sans',sans-serif;color:#fff0da;white-space:nowrap}
+.plate-hint{display:flex;align-items:center;gap:8px;color:#9fb0c6;font-size:11px;margin:15px 0 2px}
+.plate-hint label{white-space:nowrap}
+.plate-hint input{min-width:60px;width:100%;accent-color:#f4b587;cursor:pointer}
+.plate-toolbar span:last-child{font-size:10px;letter-spacing:.07em;color:#8ca0bd}
+.profile-panel{margin-top:13px;background:#101a2c}
+.experiment-steps{padding:2px 0 18px;margin-bottom:24px;border-bottom:1px solid #36455e;display:flex;flex-direction:column;gap:5px}
+.experiment-steps span{color:#ebaf85;letter-spacing:.11em;font-size:10px;font-weight:700}
+.experiment-steps strong{font:400 25px 'DM Serif Display',Georgia,serif}
+.lab-controls .control-group{padding-bottom:20px;margin-bottom:20px}
+.lab-controls .control-group h3{margin:0 0 13px}
+.play-controls{gap:7px}
+.run-button{padding:13px 12px;background:#f3b88d;min-width:0}
+.icon-button{width:42px;min-width:42px;min-height:44px}
+.scenario-options{display:grid;grid-template-columns:1fr;gap:8px}
+.scenario-options button{background:#1c2a40;color:#c5d2e1;border:1px solid #40506b;border-radius:7px;text-align:left;padding:10px 13px;font-size:12px;transition:background .18s,border-color .18s}
+.scenario-options button:hover{background:#2a3a53}
+.scenario-options button.active{background:#3a3340;color:#ffe1c7;border-color:#e6a57b}
+.observation-panel{background:#242538;border:1px solid #5e5260;padding:17px 18px;border-radius:9px;color:#f5d4b8}
+.observation-panel strong{font-size:13px}
+.observation-panel p{font-size:12px;line-height:1.65;color:#e5c9b9;margin:7px 0 0}
+.explanation-intro{padding:85px 0 60px}
+.below-lab{margin-top:45px}
+.lab-controls .control-group input[type=range]{min-height:26px}
+.lab-controls .control-group label{color:#dce5f0}
+.lab-feature .profile-heading{align-items:baseline}
+.lab-status,.advanced-stats strong,.plate-toolbar{font-variant-numeric:tabular-nums}
+@media(max-width:990px){.lab-grid{grid-template-columns:1fr}.lab-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 25px}.experiment-steps,.observation-panel{grid-column:1/-1}.lab-controls .control-group{margin-bottom:20px}}
+@media(max-width:680px){.heat-hero-grid{padding:14px 0 10px}.heat-hero h1{font-size:clamp(48px,11vw,70px)}.heat-lead{font-size:15px}.heat-hero{padding-bottom:4px}.content-area>.level-bar{align-items:stretch;padding:12px;gap:9px;margin-bottom:12px}.level-bar>span{display:block}.level-bar>span small{display:block;margin-top:2px}.lab-feature{padding:15px;border-radius:12px}.lab-topline{align-items:flex-start}.lab-topline h2{font-size:35px}.lab-status{padding:8px 10px}.lab-controls{display:block}.experiment-steps,.observation-panel{grid-column:auto}.plate-frame{padding:10px}.plate-toolbar{font-size:11px}.plate-hint{font-size:10px}.explanation-intro{padding:55px 0}.profile-panel{padding:15px}.scenario-options{grid-template-columns:1fr}.plate-crosshair span{font-size:10px}}

@@ -47,15 +47,15 @@ The [Manim explanation scene source](animations/README.md) is separate from the 
 
 ## Experience design priorities
 
-The current Heat Equation page is a **functional scientific prototype**, not the final teaching experience. The next design iteration should prioritize:
+The Heat Equation page is a **functional scientific prototype**, not the final teaching experience. A plate-first redesign with linked cross-sections and progressive controls is implemented in [the redesign pull request](https://github.com/fabiandiego/Equation_explorer/pull/2); the following list tracks work delivered there and what remains:
 
-1. **An immediate visual experiment:** make the heated plate the unmistakable focal point, with an obvious first action and an explanation of what changed.
-2. **Progressive laboratory depth:** keep intuitive mode guided, add practical parameter experiments at applied level, and expose meaningful numerical and physical configuration at advanced level. Today the three levels mainly change explanations and displayed diagnostics; they do not yet provide three distinct sets of laboratory controls.
-3. **Coordinated scientific views:** visibly connect positions on the 2D plate to the centerline plot, time evolution, temperature scale, and governing equation.
+1. **An immediate visual experiment (in PR #2):** put the computed plate before the long-form explanation and make playback the obvious first action.
+2. **Progressive laboratory depth (partial, in PR #2):** guided initial-condition presets at intuitive level; thermal diffusivity and peak temperature at applied level; stability-factor tuning and diagnostics at advanced level. Configurable boundary conditions, sources, and convergence remain future work.
+3. **Coordinated scientific views (in PR #2):** connect a selectable horizontal sampling line on the plate to the temperature profile and a contextual observation.
 4. **Purposeful mathematical motion:** add Manim-rendered cinematic derivations while retaining responsive browser-native interaction for experiments.
-5. **Teaching-ready accessibility:** clear control labels, keyboard use, non-color cues for temperature, responsive layouts, and readable numerical units.
+5. **Teaching-ready accessibility (partial, in PR #2):** labeled keyboard-accessible sampling slider, measured temperatures, responsive layouts, and SI units. Full assistive-technology testing and alternative field representations remain future work.
 
-These are **design goals**, not a claim that the features already exist. They retain the confirmed hybrid identity: a distinctive visual world for each equation within a predictable shared interface.
+The unmerged changes above are not yet present on the live GitHub Pages site. The [redesign brief](docs/HEAT_EQUATION_REDESIGN.md) records the interaction contract and scientific boundaries. The hybrid identity remains a distinctive visual world for each equation within a predictable shared interface.
 
 ## What we're building
 

@@ -1,16 +1,17 @@
 # Equation Explorer — Project Vision and AI Handoff
 
-> Status: **Design in progress; implementation not yet authorized by this document.**
+> Status: **Live first prototype; interactive redesign in development.**
 > Last updated: 2026-11-30
 > Repository: https://github.com/fabiandiego/Equation_explorer
 > Purpose: A durable, implementation-oriented summary of decisions made with the project owner. Future AI agents should read this file before proposing architecture, features, or changes.
 
-> **Implementation status:** A first functional Next.js slice is being developed on a feature branch. The current source tree and README are authoritative for implemented features; this document preserves the broader product requirements and open decisions. The current browser lab is source-free 2D diffusion with insulated boundaries and an initial Gaussian hot region. A Manim source scene exists, but no rendered video is shipped yet.
+> **Implementation status:** The first Next.js/TypeScript experience is live through GitHub Pages. A plate-first redesign is proposed in PR #2 with synchronized cross-section selection and progressive controls. The source-free 2D insulated plate uses a Gaussian initial condition and explicit numerical integration. A Manim source scene exists, but no rendered video is shipped yet.
 
 ## Documentation map and maintenance contract
 
 - **[README.md](../README.md)** is the human-facing repository cover: vision, goals, current maturity, high-level stack, contributor orientation, and links.
 - **[Heat Equation page brief](HEAT_EQUATION_PAGE_BRIEF.md)** specifies the proposed first flagship's scientific experiment, content hierarchy, progressive controls, and open design choices; it is pending owner approval.
+- **[Heat Equation redesign contract](HEAT_EQUATION_REDESIGN.md)** records the plate-first interaction sequence, available controls at each level, accessibility affordances, and current numerical boundaries.
 - **[PRODUCT.md](../PRODUCT.md)** is the durable Impeccable product context: audience, purpose, operating setting, capabilities, constraints, and product principles. It does not decide detailed visual styling.
 - **This document** is the detailed handoff for maintainers and AI agents: confirmed decisions, proposals, constraints, open questions, engineering standards, and decision history.
 - Every AI agent should start at README.md, follow the link here, and then inspect the actual repository and any newer documentation linked from here.
@@ -213,7 +214,7 @@ Ask the owner before fixing consequential choices. Make small implementation dec
 7. Do not expose secrets, overwrite unrelated work, or commit large binaries without justification.
 8. When implementing, document exact commands for installation, development, tests, builds, and deployment.
 9. Update this specification as owner-approved decisions change, preserving a clear decision history.
-10. **Current status:** Planning and visual exploration. No application scaffold, runtime backend, or production experience has been approved or built as part of this discussion.
+10. **Current status:** An interactive static Next.js prototype is deployed. The new plate-first UX remains in PR #2 pending merge and visual review. Future work includes further equations, editable boundary conditions, sources, mesh studies, cinematic Manim media, and research citations.
 
 ## 11. Decision log
 
