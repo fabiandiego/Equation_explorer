@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { advanceHeat, createInitialField, fieldStats, stabilityLimit } from "./heat";
+import { advanceHeat, createInitialField, createGaussianField, fieldStats, stabilityLimit } from "./heat";
 
 describe("insulated 2D heat equation", () => {
   const config = { width: 13, height: 9, dx: 0.01, dy: 0.02, alpha: 1e-5, dt: 0.1 };
@@ -27,5 +27,18 @@ describe("insulated 2D heat equation", () => {
     expect(() => advanceHeat(new Float64Array(117), { ...config, dt: 100 })).toThrow(/stability/i);
     expect(() => advanceHeat(new Float64Array(117), { ...config, alpha: -1 })).toThrow(/diffusivity/i);
     expect(() => advanceHeat(new Float64Array(2), config)).toThrow(/size/i);
+  });
+
+  it("positions a configurable Gaussian hotspot without violating the temperature range", () => {
+    const field = createGaussianField(21, 21, { ambientK: 290, peakK: 370, centerX: 0.25, centerY: 0.75, sigma: 0.08 });
+    const centerIndex = 15 * 21 + 5;
+    expect(field[centerIndex]).toBeGreaterThan(field[10 * 21 + 10]);
+    expect(fieldStats(field).max).toBeLessThanOrEqual(370);
+    expect(fieldStats(field).min).toBeGreaterThanOrEqual(290);
+  });
+
+  it("rejects Gaussian shapes outside normalized plate coordinates", () => {
+    expect(() => createGaussianField(11, 11, { centerX: -0.1 })).toThrow(/center/i);
+    expect(() => createGaussianField(11, 11, { sigma: 0 })).toThrow(/width/i);
   });
 });
