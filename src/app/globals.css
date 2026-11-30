@@ -229,3 +229,18 @@
 .concept-result{font-size:13px;line-height:1.6;color:#BBD0E4;margin:15px 0 0}.concept-result strong{color:#F5C58B}
 .concept-steps{display:flex;flex-wrap:wrap;gap:7px}
 @media(max-width:700px){.heat-lab-intro{display:block;padding-top:12px}.heat-lab-intro a{display:inline-block;margin-top:8px}.lab-diagnostics{grid-template-columns:1fr}.lab-diagnostics>div{display:grid;grid-template-columns:1fr auto;align-items:center}.lab-diagnostics small{grid-column:1/-1}.concept-parameters{grid-template-columns:1fr}.field-view-switch button{flex:1;min-width:110px}}
+
+/* Compact laboratory with calibrated, synchronized diagnostics */
+.heat-hero{padding-bottom:0}.heat-lab-intro{padding:10px 0 0}.heat-lab-intro p{max-width:600px}
+.lab-shell{padding:clamp(12px,2.3vw,25px)}.lab-topline{margin-bottom:12px}.lab-topline h2{font-size:clamp(24px,2.7vw,35px)}.lab-topline p{font-size:12px}.lab-grid{gap:15px;grid-template-columns:minmax(0,2fr) minmax(245px,.8fr)}
+.plate-frame{padding:11px}.field-view-switch button{padding:7px 10px}.field-caption{margin:6px 0;font-size:11px;min-height:0}.plate-hint{margin:7px 0 0}.scale-row{margin:9px 0 0}
+.lab-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.lab-chart-grid .profile-panel{min-width:0;margin:0;padding:12px 11px}.lab-chart-grid .profile-graph{margin:0}.lab-chart-grid .profile-heading{align-items:center;gap:7px;flex-wrap:wrap;font-size:12px}.lab-chart-grid .profile-heading span{font-size:10px}
+.chart-with-probe{min-width:0}.probe-readout{display:grid;grid-template-columns:1fr auto;gap:3px 8px;font-size:10px;color:#AFC6DC;align-items:center}.probe-readout input{grid-column:1/-1;width:100%;accent-color:#77D4D1;height:12px}.probe-readout strong{color:#78D4D0;font-size:12px}.probe-readout span{grid-column:1/-1;color:#9AB0CA}
+.plot-key{display:inline-block;width:12px;height:3px;margin:0 3px 3px 7px;vertical-align:middle;border-radius:3px}.plot-key.hot{background:#F7B976}.plot-key.average{background:#77D4D1}.plot-note{font-size:10px;line-height:1.45;color:#9EADC4;margin:1px 0 0}
+.lab-diagnostics{margin-top:8px;gap:5px}.lab-diagnostics>div{padding:7px 10px;gap:2px}.lab-diagnostics strong{font-size:clamp(17px,1.8vw,23px)}.lab-diagnostics small{font-size:9px}
+.lab-controls .control-group{margin-bottom:13px;padding-bottom:12px}.lab-controls .control-group h3{margin-bottom:9px;font-size:13px}.lab-controls .control-group input[type=range]{margin:8px 0 4px}.lab-controls .control-hint{margin-top:5px}.lab-controls .experiment-steps{padding-bottom:9px;margin-bottom:12px}.lab-controls .experiment-steps strong{font-size:22px}.lab-controls .observation-panel{padding:14px}
+.playback-speed{margin-top:10px}.playback-speed strong{color:#F1BB89}
+.field-coordinates{position:absolute;inset:7px 9px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;pointer-events:none;color:#E6F1FA;font-size:10px;text-shadow:0 1px 5px #081121,0 1px 9px #081121}.field-coordinates span:last-child{align-self:flex-end}
+@media(max-width:1050px){.lab-grid{grid-template-columns:1fr}.lab-chart-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}.lab-controls .experiment-steps,.lab-controls .observation-panel{grid-column:1/-1}}
+@media(max-width:620px){.lab-chart-grid{grid-template-columns:1fr}.lab-controls{display:block}.lab-chart-grid .profile-panel{padding:12px}.heat-lab-intro h1{font-size:35px}}

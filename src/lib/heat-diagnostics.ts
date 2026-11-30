@@ -46,3 +46,28 @@ export function surfaceMesh(field: Float64Array, width: number, height: number, 
   }
   return points;
 }
+
+/** Linear interpolation at a fractional position along a cell-centred cross section. */
+export function sampleProfile(values: readonly number[], fraction: number): number {
+  if (values.length < 2 || !values.every(Number.isFinite) || !Number.isFinite(fraction) || fraction < 0 || fraction > 1) throw new RangeError("Invalid profile sample");
+  const position = fraction * (values.length - 1);
+  const left = Math.floor(position), right = Math.min(values.length - 1, left + 1);
+  return values[left] + (values[right] - values[left]) * (position - left);
+}
+
+/** Central temperature gradient (K/m); zero normal gradient at insulated endpoints. */
+export function profileSlope(values: readonly number[], spacingM: number): number[] {
+  if (values.length < 3 || !values.every(Number.isFinite) || !(spacingM > 0) || !Number.isFinite(spacingM)) throw new RangeError("Invalid profile grid");
+  return values.map((_, index) => index === 0 || index === values.length - 1 ? 0 : (values[index + 1] - values[index - 1]) / (2 * spacingM));
+}
+
+export interface HeatHistoryPoint { time: number; mean: number; max: number }
+
+/** Append a diagnostic snapshot while keeping history bounded and monotonic. */
+export function appendHistory(history: readonly HeatHistoryPoint[], next: HeatHistoryPoint, limit = 240): HeatHistoryPoint[] {
+  if (![next.time,next.mean,next.max].every(Number.isFinite) || next.time < 0 || !Number.isInteger(limit) || limit < 1) throw new RangeError("Invalid diagnostic history");
+  const last = history[history.length - 1];
+  if (last && next.time < last.time) throw new RangeError("Diagnostic time cannot move backward");
+  const base = last && last.time === next.time ? history.slice(0,-1) : [...history];
+  return [...base,next].slice(-limit);
+}
