@@ -45,6 +45,12 @@ The prototype uses a **source-free homogeneous 2D plate, insulated edges, and an
 
 The [Manim explanation scene source](animations/README.md) is separate from the live browser simulation. No Manim video is included in the prototype yet.
 
+### Learn the Heat Equation, step by step
+
+The Heat Equation experience is growing into an **interactive scientific textbook** alongside the computed plate laboratory. Its new chapter sequence covers physical intuition, mathematical notation and SI units, a first-principles derivation, hand calculations, plane/cylindrical/spherical geometry, initial and boundary conditions, important model variations, limitations, and scientific references. It includes two numerically tested worked examples and explanations that adapt to the selected academic level.
+
+The research and review assumptions for this content live in [the scientific lesson notes](docs/HEAT_EQUATION_LESSON.md). The chapter implementation is proposed in a pull request; until merged and deployed, the live page may still show the previous shorter explanation.
+
 ## Experience design priorities
 
 The Heat Equation page is a **functional scientific prototype**, not the final teaching experience. A plate-first redesign with linked cross-sections and progressive controls is implemented in [the redesign pull request](https://github.com/fabiandiego/Equation_explorer/pull/2); the following list tracks work delivered there and what remains:
@@ -115,6 +121,7 @@ The detailed technical design remains open.
 | --- | --- | --- |
 | **[Project specification and AI handoff](docs/PROJECT_SPEC.md)** | Contributors, maintainers, and AI coding assistants | Confirmed decisions, proposed architecture, scientific standards, possible folder structure, unresolved questions, and a decision log |
 | **[Heat Equation page brief](docs/HEAT_EQUATION_PAGE_BRIEF.md)** | Designers, researchers, and implementation agents | Proposed 2D plate experiment, progressive controls, page hierarchy, and open design choices |
+| **[Heat Equation scientific lesson](docs/HEAT_EQUATION_LESSON.md)** | Educators, reviewers, and AI contributors | Nine-chapter pedagogy, reproducible hand calculations, physical assumptions, and primary references |
 | **[Product context](PRODUCT.md)** | Designers, contributors, and AI design assistants | Durable product purpose, audiences, capabilities, constraints, and guiding principles |
 | **[Implementation plan](docs/superpowers/plans/2026-11-30-heat-equation-vertical-slice.md)** | Developers and AI agents | Scope, numerical validation, initial page architecture, and remaining engineering work |
 | **[README.md](README.md)** | Everyone visiting the repository | Project purpose, goals, current state, and entry point to deeper documentation |
