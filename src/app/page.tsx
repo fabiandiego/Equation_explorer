@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Play, Sparkles } from "lucide-react";
 import { equations } from "@/lib/equations";
+import { getScientificLab } from "@/lib/scientific-labs";
 
 function WaveFigure({ theme }: { theme: string }) {
   return <div className={`equation-figure ${theme}`} aria-hidden="true">
@@ -16,7 +17,7 @@ export default function HomePage() {
         <div className="eyebrow-rule"><span /> An atlas of scientific ideas</div>
         <h1>Every equation<br />has a <em>world</em> inside.</h1>
         <p>Discover the mathematics that describes our universe. Follow the idea, watch it unfold, and change the variables yourself.</p>
-        <div className="hero-actions"><Link className="primary-button" href="/equations/heat-equation">Begin exploring <ArrowRight size={17} /></Link><span>One interactive experience available now</span></div>
+        <div className="hero-actions"><Link className="primary-button" href="/equations/heat-equation">Begin exploring <ArrowRight size={17} /></Link><span>Two scientific laboratories · more models under review</span></div>
       </div>
       <div className="hero-art" aria-label="Animated mathematical temperature profiles">
         <svg viewBox="0 0 660 440" role="img" aria-label="A family of temperature curves becoming progressively wider and flatter">
@@ -38,12 +39,12 @@ export default function HomePage() {
     <section className="collection-section page-container" id="collection">
       <div className="section-heading"><div><p className="section-kicker">The collection</p><h2>Choose a question worth exploring.</h2></div><p>Six landmark equations. One shared language of discovery.</p></div>
       <div className="collection-grid">
-        {equations.map((equation) => <article className={`equation-card ${equation.available ? "is-available" : "is-planned"}`} key={equation.slug}>
+        {equations.map((equation) => {const lab = getScientificLab(equation.slug);const isPlayable = lab?.status === "available" && !!lab.route;return <article className={`equation-card ${isPlayable ? "is-available" : "is-planned"}`} key={equation.slug}>
           <WaveFigure theme={equation.theme}/>
-          <div className="equation-card-content"><div className="card-meta"><span>{equation.discipline}</span><span>{equation.available ? "Interactive now" : "Coming later"}</span></div><h3>{equation.name}</h3><p>{equation.description}</p>
-            {equation.available ? <Link className="card-link" href={`/equations/${equation.slug}`}>Enter laboratory <ArrowRight size={16}/></Link> : <span className="card-pending">In development</span>}
+          <div className="equation-card-content"><div className="card-meta"><span>{equation.discipline}</span><span>{isPlayable ? "Lab available" : "Research stage"}</span></div><h3>{equation.name}</h3><p>{equation.description}</p>
+            {isPlayable ? <Link className="card-link" href={equation.available ? `/equations/${equation.slug}` : lab.route!}>Enter laboratory <ArrowRight size={16}/></Link> : <span className="card-pending">Scientific lab in research</span>}
           </div>
-        </article>)}
+        </article>;})}
       </div>
     </section>
     <section className="teaching-note page-container"><Play size={19}/><p><strong>One idea, three depths.</strong> Start with intuition, then move into applied mathematics and advanced numerical analysis—without leaving the experiment.</p></section>

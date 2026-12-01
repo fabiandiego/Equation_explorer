@@ -6,15 +6,21 @@ Equation Explorer is an open, evolving project to build a beautiful **scientific
 
 An equation is more than a formula to memorize. We want each one to become an explorable experience: understand its meaning, see it in motion, change its parameters, examine its assumptions, and follow the science back to the literature.
 
-> **Project status:** The first interactive prototype is live on GitHub Pages. The initial library, detailed Heat Equation textbook, and 2D plate experiment are implemented. A dedicated workstation with transient plate, cylinder, and sphere experiments is under development; broader equation coverage and cinematic Manim media remain planned.
+> **Project status:** The Heat Equation scientific workstation and detailed textbook are implemented. The next development PR adds a tested Newton's Second Law laboratory and a repeatable scientific-lab workflow for the remaining catalog equations. Other solvers and cinematic Manim media remain planned.
 
 **[Explore the live website](https://fabiandiego.github.io/Equation_explorer/)** · **[Open the Heat Equation laboratory](https://fabiandiego.github.io/Equation_explorer/equations/heat-equation/)**
 
-### Next laboratory experience (feature branch)
+### Heat Equation workstation
 
-The new full-screen workstation lives at `/equations/heat-equation/lab/` when this change is merged and deployed. It provides a no-page-scroll desktop layout, a 2D plate, a long solid cylinder, and a solid sphere. The cylinder and sphere run independent **conservative, explicit finite-volume radial heat solvers**, with insulated or fixed-temperature outer boundaries, linked diagnostic scopes, numerical probes, and progressively disclosed controls. Color-mapped spatial cutaways represent a **1D radial solution**, not general 3D finite-element analysis.
+The full-screen workstation lives at [`/equations/heat-equation/lab/`](https://fabiandiego.github.io/Equation_explorer/equations/heat-equation/lab/). It provides a no-page-scroll desktop layout, a 2D plate, a long solid cylinder, and a solid sphere. The cylinder and sphere run independent **conservative, explicit finite-volume radial heat solvers**, with insulated or fixed-temperature outer boundaries, linked diagnostic scopes, numerical probes, and progressively disclosed controls. Color-mapped spatial cutaways represent a **1D radial solution**, not general 3D finite-element analysis.
 
 See the [approved laboratory design specification](docs/superpowers/specs/2026-12-01-fullscreen-multigeometry-heat-lab-design.md) and [implementation plan](docs/superpowers/plans/2026-12-01-fullscreen-multigeometry-heat-lab.md).
+
+### Expanding the scientific laboratories (development PR)
+
+**Newton's Second Law** is the next functioning laboratory, at `/equations/newtons-second-law/lab/` after this PR merges. It simulates a two-dimensional point mass under applied force, linear drag and an origin-anchored spring using tested RK4 integration. The catalog links to the lab independently of the still-unwritten Newton encyclopedia article.
+
+The other four catalog equations remain **research stage**, not playable simulations: Maxwell's equations, Navier–Stokes, mass–energy equivalence and Schrödinger's equation. Every future lab uses the [scientific-laboratory workflow](docs/labs/SCIENTIFIC_LAB_WORKFLOW.md) and the [research and validation contracts](docs/labs/RESEARCH_NOTES.md); these documents distinguish governing models, numerical approximations and proposed experiments.
 
 ## Run the prototype
 
@@ -100,7 +106,7 @@ The aesthetics should reflect the science. A fluid mechanics equation might reve
 
 ## First explorations
 
-The initial collection will be **multidisciplinary**. **The Heat Equation** is the first implemented interactive experience. Its extended controls and cinematic explanations remain under development. Additional candidates under consideration include:
+The initial collection is **multidisciplinary**. **The Heat Equation** is the first implemented interactive experience; **Newton's Second Law** is the second laboratory in this proposed PR. Cinematic Manim explanations remain under development. Additional candidates under consideration include:
 
 | Field | Equation | Possible interactive experiment |
 | --- | --- | --- |
@@ -135,6 +141,9 @@ The detailed technical design remains open.
 | **[Implementation plan](docs/superpowers/plans/2026-11-30-heat-equation-vertical-slice.md)** | Developers and AI agents | Scope, numerical validation, initial page architecture, and remaining engineering work |
 | **[Full-screen lab design](docs/superpowers/specs/2026-12-01-fullscreen-multigeometry-heat-lab-design.md)** | Designers, numerical researchers, and AI agents | Multi-geometry experimental UX, radial PDE assumptions, boundary conditions, validation constraints |
 | **[Full-screen lab implementation plan](docs/superpowers/plans/2026-12-01-fullscreen-multigeometry-heat-lab.md)** | Developers and AI agents | Solver, plotting, integration, and verification work packages |
+| **[Scientific lab workflow](docs/labs/SCIENTIFIC_LAB_WORKFLOW.md)** | Scientists, developers, and AI agents | Stage gates for experimental models, validation, visualization, progressive controls and releases |
+| **[Research contracts for the five catalog equations](docs/labs/RESEARCH_NOTES.md)** | Scientific contributors and AI agents | Proposed models, SI variables, boundaries, numerical methods, tests, limitations and primary sources |
+| **[Newton lab design](docs/superpowers/specs/2026-12-01-scientific-lab-foundation-design.md)** | Scientists, designers, implementation agents | First reference lab's governing ODE, 2D workspace and scope decisions |
 | **[README.md](README.md)** | Everyone visiting the repository | Project purpose, goals, current state, and entry point to deeper documentation |
 
 ### For AI coding assistants
