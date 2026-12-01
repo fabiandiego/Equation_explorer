@@ -1,7 +1,7 @@
 # Equation Explorer — Project Vision and AI Handoff
 
-> Status: **Live first prototype; interactive redesign in development.**
-> Last updated: 2026-11-30
+> Status: **Heat Equation laboratory deployed; Newton scientific-lab foundation under development.**
+> Last updated: 2026-12-01
 > Repository: https://github.com/fabiandiego/Equation_explorer
 > Purpose: A durable, implementation-oriented summary of decisions made with the project owner. Future AI agents should read this file before proposing architecture, features, or changes.
 
@@ -14,6 +14,9 @@
 - **[Heat Equation redesign contract](HEAT_EQUATION_REDESIGN.md)** records the plate-first interaction sequence, available controls at each level, accessibility affordances, and current numerical boundaries.
 - **[Heat Equation scientific lesson](HEAT_EQUATION_LESSON.md)** describes the approved interactive-textbook pedagogy, checked SI worked examples, scientific scope, and authoritative sources. It is the content review entry point for the lesson implementation.
 - **[Interactive Heat Equation pedagogy](HEAT_EQUATION_INTERACTIVE_LESSON.md)** records the interactive derivation sequence, variable worked examples, geometry comparisons, and the scientific distinction between analytical teaching tools and the 2D plate solver.
+- **[Scientific laboratory workflow](labs/SCIENTIFIC_LAB_WORKFLOW.md)** defines research, model, verification, UI, review and release stage gates for labs only; it does not replace the scientific encyclopedia editorial workflow.
+- **[Five-equation lab research contracts](labs/RESEARCH_NOTES.md)** documents candidate physics, initial/boundary conditions, numerics, risks, scope and primary references for all currently inactive catalog equations.
+- **[Newton scientific lab design](superpowers/specs/2026-12-01-scientific-lab-foundation-design.md)** fixes the first post-Heat reference lab's scientific and interactive scope.
 - **[PRODUCT.md](../PRODUCT.md)** is the durable Impeccable product context: audience, purpose, operating setting, capabilities, constraints, and product principles. It does not decide detailed visual styling.
 - **This document** is the detailed handoff for maintainers and AI agents: confirmed decisions, proposals, constraints, open questions, engineering standards, and decision history.
 - Every AI agent should start at README.md, follow the link here, and then inspect the actual repository and any newer documentation linked from here.
@@ -238,4 +241,5 @@ Ask the owner before fixing consequential choices. Make small implementation dec
 | 2026-11-30 | Aesthetics vary by equation | Confirmed |
 | 2026-11-30 | Visual approach: A + C hybrid (equation-native atmosphere + consistent interface) | Confirmed |
 | 2026-11-30 | Heat equation selected as first flagship equation | Confirmed |
+| 2026-12-01 | Lab workflow separate from article review; Newton 2D RK4 as the next reference laboratory, research contracts for remaining catalog | Owner delegated choice; implementation in PR |
 | 2026-11-30 | Exact design style, first equations, deployment, and detailed backend | Open |
