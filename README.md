@@ -6,9 +6,15 @@ Equation Explorer is an open, evolving project to build a beautiful **scientific
 
 An equation is more than a formula to memorize. We want each one to become an explorable experience: understand its meaning, see it in motion, change its parameters, examine its assumptions, and follow the science back to the literature.
 
-> **Project status:** The first interactive prototype is live on GitHub Pages. The initial library and 2D Heat Equation laboratory are implemented; broader equation coverage, fully configurable advanced experiments, and cinematic Manim media remain planned.
+> **Project status:** The first interactive prototype is live on GitHub Pages. The initial library, detailed Heat Equation textbook, and 2D plate experiment are implemented. A dedicated workstation with transient plate, cylinder, and sphere experiments is under development; broader equation coverage and cinematic Manim media remain planned.
 
 **[Explore the live website](https://fabiandiego.github.io/Equation_explorer/)** · **[Open the Heat Equation laboratory](https://fabiandiego.github.io/Equation_explorer/equations/heat-equation/)**
+
+### Next laboratory experience (feature branch)
+
+The new full-screen workstation lives at `/equations/heat-equation/lab/` when this change is merged and deployed. It provides a no-page-scroll desktop layout, a 2D plate, a long solid cylinder, and a solid sphere. The cylinder and sphere run independent **conservative, explicit finite-volume radial heat solvers**, with insulated or fixed-temperature outer boundaries, linked diagnostic scopes, numerical probes, and progressively disclosed controls. Color-mapped spatial cutaways represent a **1D radial solution**, not general 3D finite-element analysis.
+
+See the [approved laboratory design specification](docs/superpowers/specs/2026-12-01-fullscreen-multigeometry-heat-lab-design.md) and [implementation plan](docs/superpowers/plans/2026-12-01-fullscreen-multigeometry-heat-lab.md).
 
 ## Run the prototype
 
@@ -127,6 +133,8 @@ The detailed technical design remains open.
 | **[Interactive Heat Equation pedagogy](docs/HEAT_EQUATION_INTERACTIVE_LESSON.md)** | Designers, educators, and implementation agents | Derivation stepper, interactive hand examples, geometry explorer, assumptions, and scope limits |
 | **[Product context](PRODUCT.md)** | Designers, contributors, and AI design assistants | Durable product purpose, audiences, capabilities, constraints, and guiding principles |
 | **[Implementation plan](docs/superpowers/plans/2026-11-30-heat-equation-vertical-slice.md)** | Developers and AI agents | Scope, numerical validation, initial page architecture, and remaining engineering work |
+| **[Full-screen lab design](docs/superpowers/specs/2026-12-01-fullscreen-multigeometry-heat-lab-design.md)** | Designers, numerical researchers, and AI agents | Multi-geometry experimental UX, radial PDE assumptions, boundary conditions, validation constraints |
+| **[Full-screen lab implementation plan](docs/superpowers/plans/2026-12-01-fullscreen-multigeometry-heat-lab.md)** | Developers and AI agents | Solver, plotting, integration, and verification work packages |
 | **[README.md](README.md)** | Everyone visiting the repository | Project purpose, goals, current state, and entry point to deeper documentation |
 
 ### For AI coding assistants
