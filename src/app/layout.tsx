@@ -20,7 +20,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </Link>
           <nav aria-label="Main navigation" className="main-nav">
             <Link href="/">Library</Link>
-            <Link href="/equations/heat-equation">Laboratory</Link>
+            <Link href="/equations/heat-equation/lab">Laboratory</Link>
             <a href="https://github.com/fabiandiego/Equation_explorer" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>
           </nav>
         </header>
